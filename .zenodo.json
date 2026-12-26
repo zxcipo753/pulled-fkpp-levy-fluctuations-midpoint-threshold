@@ -1,0 +1,33 @@
+{
+  "title": "Lévy fluctuations of weakly noisy pulled fronts and the midpoint threshold for tightness",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For one-dimensional stochastic Fisher–KPP fronts with space-time white noise and variance asymptotic to u/n at low density, we prove a functional limit on the (log n)³ time scale. The centered right-front mass converges in the Skorokhod M₁ topology to a spectrally positive Lévy process with Lévy density 2π²eˣ/(eˣ − 1)² on the positive half-line and no Gaussian component. For step data the centered mass can be observed from time zero.</p><p>For density levels and inverse tail masses we start at least a fixed positive multiple of (log n + 3 log log n)² after initialization and interpolate on a deterministic mesh with laboratory spacing at most one. At thresholds n<sup>−α+o(1)</sup> with 0 &lt; α &lt; 1, all these markers have the same finite-dimensional limit. Scalar M₁ tightness holds exactly for α ≤ 1/2. The response to an influx at the tip is monotone up to the midpoint and overshoots beyond it. A stopping-time estimate shows that an influx of order one can occur in a time short enough to produce this overshoot.</p><p>For a fixed q &gt; 0, both markers at threshold q/n and the support endpoint have non-tight supremum norms max |Z<sub>N</sub>| and oscillations max Z<sub>N</sub> − min Z<sub>N</sub> on the observation mesh, where Z<sub>N</sub> is the displacement centered by its expectation.</p>",
+  "language": "eng",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "stochastic Fisher–KPP equation",
+    "pulled fronts",
+    "space-time white noise",
+    "weak noise",
+    "Lévy processes",
+    "Skorokhod M1 topology",
+    "front fluctuations",
+    "Brunet–Derrida correction",
+    "tightness",
+    "leading edge"
+  ]
+}

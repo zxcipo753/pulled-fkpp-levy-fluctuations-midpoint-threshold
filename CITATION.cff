@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying mathematical preprint using the preferred citation below."
+title: "Lévy fluctuations of weakly noisy pulled fronts and the midpoint threshold for tightness"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+contact:
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "v1.0.0"
+date-released: "2026-12-26"
+license: MIT
+keywords:
+  - "stochastic Fisher–KPP equation"
+  - "pulled fronts"
+  - "Lévy processes"
+  - "Skorokhod M1 topology"
+  - "front fluctuations"
+preferred-citation:
+  type: unpublished
+  title: "Lévy fluctuations of weakly noisy pulled fronts and the midpoint threshold for tightness"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: "qianpeng@student.unimelb.edu.au"
+  year: 2026
+  month: 12
+  date-released: "2026-12-26"
+  version: "v1.0.0"
+  notes: "Mathematical preprint."
