@@ -1,79 +1,79 @@
-# Lévy fluctuations of weakly noisy pulled fronts and the midpoint threshold for tightness
+# Lévy fluctuations and depth thresholds for pulled Fisher–KPP fronts with nonlocal feedback
 
 **[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)** · December 26, 2026
 
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff) · [Diagnostic calculations](verify.py)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff) · [Verification program](verify.py)
 
-## Which positions track the front?
+## What does a front marker see?
 
-Consider a one-dimensional stochastic Fisher–KPP equation with diffusion generator $\partial_{xx}$ and local white-noise variance $g(u)/n$, where $g(u)/u\to1$ as $u\downarrow0$. The reaction and variance hypotheses are given in the introduction. The right-front result allows any fixed measurable initial profile in $[0,1]$ with positive, possibly infinite integral and a right tail bounded by $Ce^{-\gamma x}$ for some $\gamma>1$. Spatial observations use the jointly continuous positive-time version of the field.
+Track the mass of an advancing population and the last crossings of two density levels, $n^{-1/3}$ and $n^{-2/3}$. After centering, all three observers see the same limiting displacement at any fixed list of observation times. The outer observer also sees short overshoots. Even the mass and the inner level can disagree during a jump. Figure 1 illustrates the two effects.
 
-Write $n=N/\gamma_0$, $T=(\log n)^3$, $L=\log n+3\log\log n$ and $c=\sqrt{1-\pi^2/L^2}$. For a position $P$ let
+The paper treats a scalar stochastic Fisher–KPP equation and a cooperative system with finitely many types, common diffusivity and a fixed irreducible growth matrix. In the system, nonlinear regulation may depend on probability convolutions with no moment condition. Equations (60)–(62) specify the loss and noise assumptions. The sampling rates may differ, and the initial seed may occupy just one type. A projection onto the Perron mode need not have a closed drift or variance. Componentwise exponential tests recover the common amplitude. For the broader scalar class the centered comparison in Section 24.4 also covers a degenerate rear.
 
-$$
-\Delta P(s)=P(h_N+Ts)-P(h_N),\qquad
-Z_N(s)=\Delta P(s)-\mathbb E\Delta P(s),\qquad 0\le s\le S .
-$$
+## Observations and results
 
-The limiting process is centered and spectrally positive. Its characteristic exponent is
+Use the normalization of the relevant model. Write $\ell=\log n$, $T=\ell^3$, $L=\ell+3\log\ell$ and $c=\sqrt{1-\pi^2/L^2}$. For each position $P$ and common deterministic anchor $h$, let
 
 $$
-\psi_0(\xi)=2\pi^2\int_0^\infty
-(e^{i\xi x}-1-i\xi x)\frac{e^x}{(e^x-1)^2}\,dx .
+\Delta P(s)=P(h+Ts)-P(h),\qquad Z_P(s)=\Delta P(s)-\mathbb E\Delta P(s),\qquad 0\le s\le S.
 $$
 
-The compensation covers all jump sizes. The variance per unit of scaled time is $2\pi^4/3$. The moment conclusions in Section 12 include the step and apply at fixed orders.
+For a scalar density or a fixed convex combination of type densities $u^w$, the right-front mass is $ct+\int_{ct}^{\infty}u^w(t,x)\,dx$. Inverses take the last crossing on $x\ge ct$ of a density level or a prescribed amount of mass to the right, with fallback $ct$. The support endpoint uses strict positivity. See Theorem 1 and Section 12 for scalar rear and whole-line hypotheses.
 
-| Observable | Conclusion | Location |
+Mass alone allows $0\le h\le C_*T$. For inverse and support observations take $b_*L^2\le h\le C_*T$ with $b_*>0$. Use the raw measurements at deterministic times and linear interpolation for paths on a deterministic partition of $[0,S]$ containing both endpoints, with scaled gaps at most $1/T$.
+
+For a vanishing threshold set $a=\limsup(-\log q_n)/\log n$. When that ratio converges, denote its limit by $\alpha$. Mass, fixed admissible thresholds and thresholds vanishing at subpower rates have depth zero.
+
+| Observation | Conclusion for centered displacement | Reference |
 |---|---|---|
-| Right-front mass, or the whole-line mass relative to a step under the stated rear hypotheses | Scalar $M_1$ convergence with any deterministic anchor from zero through $C_*T$ | Theorems 1–2 |
-| Fixed density level, fixed inverse right-tail mass, or a threshold tending to zero with $-\log q_N=o(L)$ | Centered displacements are uniformly equivalent to centered mass in probability | Theorem 1 |
-| Either inverse at $n^{-\alpha+o(1)}$ with $0<\alpha\le 1/2$ | Scalar $M_1$ convergence, jointly in the product topology | Theorem 3 |
-| Either inverse at $n^{-\alpha+o(1)}$ with $1/2<\alpha<1$ | The same finite-dimensional limit, with failure of scalar $M_1$ tightness | Theorems 3–4 |
-| Either inverse at $q/n$ for fixed $q>0$, or the right support endpoint | Both the supremum norm and the oscillation of $Z_N$ fail to be tight on the mesh | Theorem 5 |
+| Mass and other markers of depth zero | Scalar and strong vector $M_1$ convergence, with uniformly negligible differences at a common anchor | Theorems 1, 2 and 6 |
+| Either inverse at any positive $q_n\to0$ | Scalar tightness in $M_1$ or $M_2$ exactly for $a\le1/2$. Supremum norms and oscillations are tight exactly for $a<1$ | Corollary 1 |
+| A finite list of limiting depths below one | The product of scalar $M_1$ spaces allows different depths through $1/2$. Strong vector $M_1$ and $M_2$ require equal depths at most $1/2$ | Theorems 3, 4, 6 and 8 |
+| All upper limiting depths below one | Joint convergence in distribution in $L^p([0,S])$ for $1\le p<\infty$, including oscillating depths | Theorem 8 and Corollary 1 |
+| $\log^+(nq_n)=o(L)$ or the support endpoint | Neither the supremum norm nor the oscillation is tight under any deterministic centering | Theorems 5 and 7 |
 
-For inverses and the support endpoint, $b_*L^2\le h_N\le C_*T$ with $b_*>0$. The deterministic scaled mesh $\mathcal G_N$ includes both endpoints and has spacing at most $1/T$. Path statements for inverses use linear interpolation. Last crossings are taken on $x\ge ct$ with fallback $ct$ when the set is empty. The right-front mass is $ct+\int_{ct}^\infty u(t,x)\,dx$. The whole-line mass requires additional hypotheses at the rear, which are listed in Theorem 1(ii).
+Oscillation is the maximum minus the minimum on the mesh. The microscopic result concerns the supremum of absolute values and the oscillation. The one-time microscopic law and $L^p$ behavior at or beyond depth one, including support, remain open. The system results assume local diffusion and a fixed spectral gap. They do not cover nonlocal dispersal or unequal diffusivities.
 
-For each of the three microscopic markers in Theorem 5, some $p>0$ satisfies
+## The common process and its jumps
+
+The centered Lévy process has no Gaussian part, variance $2\pi^4/3$ per unit of scaled time and characteristic exponent
 
 $$
-\lim_{B\to\infty}\limsup_{N\to\infty}
-\mathbb{P}\{\max_{s\in\mathcal{G}_N}|Z_N(s)|>B\}\ge p.
+\psi_0(\xi)=2\pi^2\int_0^\infty(e^{i\xi x}-1-i\xi x)\frac{e^x}{(e^x-1)^2}\,dx .
 $$
 
-The same bound holds for $\max_{s\in\mathcal G_N} Z_N(s)-\min_{s\in\mathcal G_N} Z_N(s)$. The proof uses the oscillation of the difference of two independent copies. It makes no claim about the one-sided maximum alone.
+At every limiting jump of size $x>0$ the coordinate at depth $\alpha<1$ traces the increment $\log(1+(e^x-1)K_\alpha(v))$ with a common parameter $0\le v\le\infty$. The response in (76) can overshoot one, and distinct depths have distinct responses. Section 25 proves convergence of the ordered curves and gives the joint extrema law.
 
-The time interval is bounded in scaled units. The paper leaves open the fixed-time microscopic law, the full transition for thresholds with $-\log q_N/\log n\to1$, and a corresponding higher-order long-time speed formula at fixed noise.
-
-## Reading the proof
-
-- Sections 1–6 construct the exponential tests, compare them to the first sine projection, and bound rapid falls of that projection.
-- Sections 7–10 transfer the boundary input to the visible wave, identify the Lévy exponent, justify expectation centering and extend the mass limit to time zero.
-- Sections 11–14 identify the midpoint through the heat kernel. The stopping times in Section 13 concentrate a macroscopic rise in a time short compared with $L^2$. Section 14 uses a separate argument for the microscopic edge.
-- The appendix explains why initial saturation, the mass convention and zero variance at saturation matter.
+The [guide on page 8](main.pdf#page=8) links to the proofs. Sections 1–14 give the scalar estimates. Sections 15–21 derive the cooperative analogue. Sections 22–25 treat both models, including the comparison between an observation at a prescribed time and one selected by a stopping rule.
 
 ## Reproduction
 
-Run the following in the directory containing the files. Check the distributed hashes before rebuilding the PDF, since another build can change the PDF metadata.
+Run the following commands in the distribution directory before rebuilding the paper.
 
 ~~~sh
+export OMP_NUM_THREADS=1
 shasum -a 256 -c SHA256SUMS.txt
-python3 -I -B -W error verify.py
-tectonic main.tex
+python3 -I -S -B -W error verify.py
 ~~~
 
-The calculations run with a standalone copy of the script on Python 3.8 or later using only the standard library. They need no network, simulation data or random input. When the adjacent manuscript source is present, the script also checks its structure. A missing source is an error in a directory containing the distribution manifest. Tectonic may download TeX packages on first use.
+The checker needs only Python 3.8 or later and the standard library. With the source present it checks selected formulas and document structure. A copy of the program alone runs the arithmetic and numerical checks. A distribution with the manifest but without the manuscript source is rejected.
 
-| Check | Scope |
+| Method | What is checked |
 |---|---|
-| Exact arithmetic | Formal polynomials in (2) and (4), one-sided monomial examples, samples of the convex rear sum inequality, selected exponent margins, finite transfer residues and mixture factors, and two-copy inequalities on small grids |
-| Floating point | Sampled sine and image kernels, Laplace transforms, deterministic pulses, wave slopes from Runge–Kutta integration, and quadrature for selected cumulants, generator values and Fourier ratios |
-| Manuscript structure | Consecutive labels for 59 displays and five theorems, a limited delimiter scan, and the two expressions in Theorem 5 |
+| Exact arithmetic | Scalar conjugation and exponential-test polynomials, sample rear inequalities, finite transfer and two-copy identities, 625 rational feedback states, two- and three-type adjoint stencils, boundary fluxes and selected strip exponents |
+| Rational enclosures | Exponential series and a bound for all omitted modes in the four responses of Table 3, examples close to the midpoint, and a finite-width doubling pulse |
+| Numerical diagnostics | Image and sine kernels, Laplace and Fourier integrals, scalar wave integration, cumulants and the increasing root used at the edge |
+| Source checks | Numbered displays, theorem labels, selected references and literal expressions, balanced delimiters and agreement with Table 3 |
 
-The boundary atom and bracket in (4) are inputs to the algebraic checks. The numerical results are diagnostics without rigorous error enclosures. The program does not verify the SPDE, the stopping arguments, path tightness, or convergence. Those proofs are analytic.
+The program uses the heat and Green kernel estimates as inputs. It checks selected constants and examples. The stochastic bounds, stopping arguments, wave identification and functional convergence are analytic. The numerical quadratures and the plotted curves carry no certified error estimate.
 
-## License
+To rebuild with a populated Tectonic cache while preserving the distributed PDF and its checksum, use a separate output directory.
 
-The [MIT License](LICENSE) applies to the manuscript and accompanying files.
+~~~sh
+mkdir -p ../build
+OMP_NUM_THREADS=1 tectonic --only-cached --outdir ../build main.tex
+~~~
+
+The [MIT License](LICENSE) covers the manuscript and accompanying files.

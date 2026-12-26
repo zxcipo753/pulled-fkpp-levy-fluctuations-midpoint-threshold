@@ -7,10 +7,11 @@
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{22,66,103}
 \usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Lévy fluctuations of weakly noisy pulled fronts and the midpoint threshold for tightness},
+\hypersetup{pdftitle={Lévy fluctuations and depth thresholds for pulled Fisher–KPP fronts with nonlocal feedback},
   pdfauthor={Peiwei Wu and Qian Peng},
-  pdfsubject={Stochastic Fisher--KPP fronts, leading-edge markers and Skorokhod convergence}}
+  pdfsubject={Scalar and cooperative systems, leading-edge markers and Skorokhod convergence}}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
 \newtheorem{lemma}{Lemma}[section]
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
@@ -30,7 +31,9 @@
 \clubpenalty=10000
 \allowdisplaybreaks[1]
 
-\title{Lévy fluctuations of weakly noisy pulled fronts\\and the midpoint threshold for tightness}
+\newcommand{\subsect}[1]{Section~\ref{sub:#1}}
+\title{Lévy fluctuations and depth thresholds for\\
+pulled Fisher--KPP fronts with nonlocal feedback}
 \author{Peiwei Wu\and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 26, 2026}
 
@@ -38,44 +41,53 @@
 \maketitle
 
 \begin{abstract}
-We study one-dimensional Fisher--KPP fronts driven by space-time white
-noise with variance asymptotic to \(u/n\) at low density. On the
-\((\log n)^3\) time scale the centered mass displacement converges in
-Skorokhod \(M_1\) to a spectrally positive Lévy process with Lévy
-density \(2\pi^2 e^x/(e^x-1)^2\) on \(x>0\).
-For step data this holds from time zero. We observe the other markers
-from times \((\log n)^2\lesssim h_N\lesssim(\log n)^3\). Density levels and
-inverse tail masses at thresholds \(n^{-\alpha+o(1)}\), \(0<\alpha<1\),
-have the same finite-dimensional limit. For paths interpolated on a
-laboratory mesh of spacing at most one, \(M_1\) tightness holds exactly
-when \(\alpha\le 1/2\). Beyond the midpoint a rapid influx at the tip
-produces an overshoot. At threshold \(q/n\) for fixed \(q>0\), and for
-the support endpoint, even the supremum norms and oscillations of the
-centered mesh displacements fail to be tight. Exponential tests detect
-the influx and a heat kernel gives each marker's response.
+We study weakly noisy Fisher--KPP fronts on the line, both for a scalar
+equation and for cooperative systems with common diffusivity and
+nonlocal regulation. The centered mass displacement on the
+\((\log n)^3\) clock converges in Skorokhod \(M_1\) to a Lévy process
+with Lévy density \(2\pi^2e^x/(e^x-1)^2\) on \(x>0\) and no Gaussian part.
+For density levels and inverse tail masses at \(q_n\to0\), write
+\(a=\limsup(-\log q_n)/\log n\). On a deterministic mesh after a delay of at least order \((\log n)^2\), scalar tightness in either \(M_1\) or \(M_2\) holds
+exactly for \(a\le1/2\). Supremum norms and oscillations are tight
+exactly for \(a<1\). For a finite list with all upper limiting depths below one,
+the paths converge jointly in law in \(L^p\), \(1\le p<\infty\), to the
+same process. At fixed limiting depths below one we identify the curve
+traced at every jump. Its image equals the segment joining its endpoints
+exactly when all depths agree and are at most \(1/2\). A vector exponential test
+handles unequal sampling rates even when a rare advance begins in
+a single type.
 \end{abstract}
 
 \pdfbookmark[1]{Introduction}{intro}
 \section*{Introduction}
 
-Suppose that a population spreads to the right from a half-line.
-One observer records the mass gained, another the last point where
-the density reaches \(n^{-1/3}\), and a third the last point where it
-reaches \(n^{-2/3}\). At any fixed list of times on the fluctuation
-scale, all three observers see the same limiting random displacements
-after centering. If they record the intervening motion, the third
-observer sees excursions that prevent convergence even in the
-Skorokhod \(M_1\) topology. We determine the threshold separating
-these two behaviors for a class of stochastic Fisher--KPP equations.
+Suppose one observer measures the mass of an advancing population,
+a second records its last crossing of density \(n^{-1/3}\), and a
+third uses \(n^{-2/3}\). At finitely many prescribed times all three
+see the same limiting displacement after centering. The third observer
+also sees short excursions above the eventual displacement. Even the
+first two observers, whose paths converge separately in \(M_1\), can
+disagree by order one while the front moves.
 
-The distinction comes from two time scales. A small population that
-gets ahead of the front can eventually displace the entire wave.
-Information travels back through a leading edge of length roughly
-\(\log n\) in time of order \((\log n)^2\). An order-one displacement
-is observed on the longer scale \((\log n)^3\). The shorter interval
-therefore shrinks to a point on the longer clock. Whether it can
-represent a jump depends on the order in which the marker visits
-the intermediate heights.
+A rare advance sends information back through a leading edge of length
+roughly \(\log n\). Diffusion across this interval takes order
+\((\log n)^2\) time. On the longer fluctuation clock that interval
+shrinks to a point. A marker's distance from the bulk determines both
+its response during this interval and which path topologies retain it.
+We measure this distance by the limiting depth
+\(\alpha=\lim(-\log q_n)/\log n\), assigning depth zero to mass
+and fixed levels.
+
+The same questions arise when the population consists of several
+types. Different types can initiate different advances. The weighted
+density associated with the dominant linear mode has neither a closed
+drift nor, in general, a variance determined by that density. We
+construct a vector test that cancels the leading variance for each
+possible mixture at the tip. The resulting scalar amplitude drives
+the motion of all types. At the microscopic edge a separate question
+arises even for a single type. A colony that is unlikely to be visible
+at any prescribed time can be found by looking along the mesh. We
+compare these two observations at the same spatial scale.
 
 \subsection*{Speed, fluctuations and the choice of marker}
 
@@ -143,7 +155,20 @@ where the same pulled front is observed. In the pulled regime considered
 here, the linearization at zero selects the speed and the limiting
 motion has jumps.
 
-\subsection*{Equation and observations}
+Cooperative spreading has a deterministic theory of linear
+determinacy \cite{WLL}. For irreducible multitype branching Brownian
+motion, Hou, Ren and Song \cite[Theorems~1.1, 1.4 and 1.5]{HRS}
+study the associated system and the extreme particles. Here local
+sampling noise acts throughout a bounded density field, and
+probability kernels enter the nonlinear feedback. The linearized
+motion remains diffusive. We need control of the type mixture during
+an advance, before the bulk has time to relax. For the treatment of
+excursions as part of a path limit, a related construction in dynamical
+systems is the decorated path space of Freitas, Freitas, Melbourne and
+Todd \cite[Section~4]{FFMT}. We derive the excursion of each marker
+from the two boundary inputs to a heat equation.
+
+\subsection*{Scalar equation and observations}
 
 We use the Itô--Walsh interpretation \cite{Walsh} on \(\R\), with
 space-time white noise of Lebesgue intensity. Write
@@ -298,30 +323,34 @@ the way from time zero.
 
 \begin{table}[htbp]
 \centering
-\caption{Centered displacements on a bounded scaled interval.
-The inverses and the support use the mesh convention above.}\label{tab:results}
+\caption{Centered displacements on a bounded scaled interval. The scalar
+and cooperative hypotheses are distinct. For inverses and support use \(b_*L^2\le h\le C_*T\) and linear
+interpolation at deterministic times at most one laboratory unit apart.}\label{tab:results}
 \small
 \renewcommand{\arraystretch}{1.21}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.445\linewidth}r@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.315\linewidth}>{\raggedright\arraybackslash}p{.485\linewidth}r@{}}
 \toprule
-Marker & Path behavior & Theorem\\
+Observation & Conclusion & Theorems\\
 \midrule
-Mass under its stated hypotheses & \(M_1\) from any \(0\le h_N\le C_*T\) & \ref{thm:1}, \ref{thm:2}\\
-Fixed or vanishing subpower threshold & \(M_1\), uniformly equivalent to centered mass & \ref{thm:1}\\
-\(n^{-\alpha+o(1)}\), \(0<\alpha\le 1/2\) & \(M_1\) in each coordinate, jointly in the product topology & \ref{thm:3}\\
-\(n^{-\alpha+o(1)}\), \(1/2<\alpha<1\) & Same finite-dimensional law, failure of \(M_1\) tightness & \ref{thm:3}, \ref{thm:4}\\
-\(q/n\) for \(q>0\) fixed, or support endpoint &
-Both \(\max_{\mesh}|Z_N|\) and \(\max_{\mesh}Z_N-\min_{\mesh}Z_N\) fail to be tight & \ref{thm:5}\\
+Mass under its rear hypotheses & \(M_1\) convergence from any deterministic anchor in \([0,C_*T]\) & \ref{thm:1}, \ref{thm:2}, \ref{thm:6}\\
+Fixed levels and subpower thresholds & Uniform equivalence in probability to centered mass & \ref{thm:1}, \ref{thm:6}\\
+\(0<\alpha\le1/2\) & Scalar \(M_1\) and \(M_2\) convergence, jointly in the product topology & \ref{thm:3}, \ref{thm:6}, \ref{thm:8}\\
+\(1/2<\alpha<1\) & Overshoot, failure of scalar \(M_2\) tightness, convergence in law in finite \(L^p\) & \ref{thm:4}, \ref{thm:6}, \ref{thm:8}\\
+Finite list with depths below one & Strong vector \(M_1\) and \(M_2\) tightness exactly at a common depth at most \(1/2\) & \ref{thm:6}, \ref{thm:8}\\
+\(\log^+(nq_n)=o(L)\) or support endpoint &
+Neither supremum norms nor oscillations are tight under any deterministic centering & \ref{thm:5}, \ref{thm:7}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:results} uses the limiting depth
-\(\alpha=\lim(-\log q_N)/\log n\) for either type of inverse.
-The subpower case means \(q_N\to0\) with \(-\log q_N=o(\log n)\).
-It is equivalent to the parametrization in \thm{1}(iv).
-The limiting law at fixed times at \(q/n\) and a classification of
-all sequences with depth tending to one remain open here.
+Table~\ref{tab:results} uses \(q_n\) for either inverse threshold,
+denoted by \(q_N\) in the scalar normalization. The subpower case
+\(q_n\to0\), \(-\log q_n=o(\log n)\) is equivalent to the
+parametrization in \thm{1}(iv). For an arbitrary positive sequence
+tending to zero, apply the table along subsequences on which the depth
+converges in \([0,\infty]\). The exact criteria are given in
+\sect{25}. The single-time microscopic law and \(L^p\) behavior
+at or beyond depth one, including the support endpoint, remain open.
 
 \subsection*{How the midpoint enters the proof}
 
@@ -347,7 +376,8 @@ one must find a rise concentrated in \(o(L^2)\) time. Lemmas~\ref{lem:occupation
 with a large discrepancy and the additional rise after a stopping time
 with a small discrepancy. Together they force almost all of the influx
 into a short interval with positive probability. Three observations
-then detect the overshoot.
+then detect the overshoot. Figure~\ref{fig:profiles} illustrates how a
+single pulse also separates two observers inside the midpoint.
 
 We use the completed-graph convention for \(M_1\) \cite[Chapter~12]{Whitt}.
 A rapid monotone rise can trace a vertical segment of the limiting
@@ -365,9 +395,16 @@ and control the paths. Sections~\ref{sec:9} and~\ref{sec:10} identify
 the observables and remove the initial delay for mass.
 Sections~\ref{sec:11}--\ref{sec:14} treat fractional depths, moments
 and the two failures of tightness. Table~\ref{tab:notation} lists
-the quantities used across sections.
+the quantities for the scalar argument.
 
-\begin{table}[htbp]
+The cooperative model and its results start in \sect{15}.
+Sections~\ref{sec:16}--\ref{sec:21} derive the scalar amplitude and
+the common increment law for that model. The last four sections
+compare depths, handle the entire range \(\log^+(nq_n)=o(L)\), and
+identify the path of each jump for both models. In particular the
+scalar conclusions there apply even to reactions with \(f'(1)=0\).
+
+\begin{table}[p]
 \centering
 \caption{Notation for the time scales, field and boundary response.}\label{tab:notation}
 \small
@@ -393,6 +430,218 @@ Symbol & Meaning\\
 \bottomrule
 \end{tabular}
 \end{table}
+\begin{figure}[p]
+\centering
+\setlength{\unitlength}{1pt}
+\definecolor{deepblue}{RGB}{19,66,109}
+\definecolor{seagreen}{RGB}{0,112,97}
+\definecolor{plum}{RGB}{128,54,125}
+\definecolor{rust}{RGB}{175,60,16}
+\footnotesize
+\begin{picture}(422,174)%
+\put(24,159){\makebox(184,10){\textbf{Response at four depths}}}%
+\put(270,159){\makebox(124,10){\textbf{Two inner markers}}}%
+\put(24,24){\line(1,0){184}}%
+\put(24,24){\line(0,1){124}}%
+\put(270,24){\line(1,0){124}}%
+\put(270,24){\line(0,1){124}}%
+{\color{black!48}\linethickness{0.32pt}%
+\multiput(24,86)(4,0){46}{\line(1,0){2}}%
+\multiput(270,24)(4,4){31}{\qbezier[10](0,0)(1,1)(2,2)}}%
+\put(20,24){\makebox(0,0)[r]{\(0\)}}%
+\put(20,86){\makebox(0,0)[r]{\(1\)}}%
+\put(20,148){\makebox(0,0)[r]{\(2\)}}%
+\put(10,117){\makebox(0,0){\(K_\alpha\)}}%
+\multiput(81.5,21)(57.5,0){3}{\line(0,1){3}}%
+\put(24,14){\makebox(0,0){\(0\)}}%
+\put(81.5,14){\makebox(0,0){\(0.5\)}}%
+\put(139,14){\makebox(0,0){\(1\)}}%
+\put(196.5,14){\makebox(0,0){\(1.5\)}}%
+\put(116,3){\makebox(0,0){\(\pi^2 v\)}}%
+\put(265,24){\makebox(0,0)[r]{\(0\)}}%
+\put(265,148){\makebox(0,0)[r]{\(1\)}}%
+\put(252,86){\makebox(0,0){\(z_{1/2}\)}}%
+\put(270,14){\makebox(0,0){\(0\)}}%
+\put(394,14){\makebox(0,0){\(1\)}}%
+\put(332,9){\makebox(0,0){\(z_{1/3}\)}}%
+\put(345,67){\makebox(0,0)[l]{\color{black!70}\(z_{1/2}=z_{1/3}\)}}%
+\put(65,141){\makebox(0,0)[l]{\color{rust}\(\alpha=2/3\)}}%
+\put(45,68){\makebox(0,0){\color{plum}\(1/2\)}}%
+\put(78,45.5){\makebox(0,0){\color{seagreen}\scriptsize\(1/3\)}}%
+\put(103,44){\makebox(0,0)[l]{\color{deepblue}\(0\)}}%
+{\color{deepblue}\linethickness{0.85pt}%
+\qbezier[3](24.00,24.00)(24.57,24.00)(25.15,24.00)%
+\qbezier[3](25.15,24.00)(25.73,24.00)(26.30,24.00)%
+\qbezier[3](26.30,24.00)(26.88,24.00)(27.45,24.00)%
+\qbezier[3](27.45,24.00)(28.02,24.00)(28.60,24.00)%
+\qbezier[3](28.60,24.00)(29.18,24.00)(29.75,24.00)%
+\qbezier[3](29.75,24.00)(30.32,24.00)(30.90,24.00)%
+\qbezier[7](30.90,24.00)(32.05,24.00)(33.20,24.00)%
+\qbezier[7](33.20,24.00)(34.35,24.00)(35.50,24.00)%
+\qbezier[7](35.50,24.00)(36.65,24.00)(37.80,24.00)%
+\qbezier[11](37.80,24.00)(39.52,24.00)(41.25,24.00)%
+\qbezier[11](41.25,24.00)(42.97,24.00)(44.70,24.03)%
+\qbezier[11](44.70,24.03)(46.42,24.05)(48.15,24.13)%
+\qbezier[14](48.15,24.13)(50.45,24.23)(52.75,24.55)%
+\qbezier[18](52.75,24.55)(55.62,24.95)(58.50,25.87)%
+\qbezier[22](58.50,25.87)(61.95,26.99)(65.40,28.89)%
+\qbezier[22](65.40,28.89)(68.85,30.80)(72.30,33.28)%
+\qbezier[29](72.30,33.28)(76.90,36.60)(81.50,40.34)%
+\qbezier[36](81.50,40.34)(87.25,45.02)(93.00,49.48)%
+\qbezier[36](93.00,49.48)(98.75,53.90)(104.50,57.67)%
+\qbezier[55](104.50,57.67)(113.12,63.29)(121.75,67.25)%
+\qbezier[55](121.75,67.25)(130.38,71.21)(139.00,73.84)%
+\qbezier[73](139.00,73.84)(150.50,77.32)(162.00,79.26)%
+\qbezier[73](162.00,79.26)(173.50,81.22)(185.00,82.29)%
+\qbezier[73](185.00,82.29)(196.50,83.37)(208.00,83.96)}%
+{\color{seagreen}\linethickness{0.85pt}%
+\qbezier[3](24.00,24.00)(24.57,24.00)(25.15,24.00)%
+\qbezier[3](25.15,24.00)(25.73,24.00)(26.30,24.00)%
+\qbezier[3](26.30,24.00)(26.88,24.00)(27.45,24.00)%
+\qbezier[3](27.45,24.00)(28.02,24.00)(28.60,24.00)%
+\qbezier[3](28.60,24.00)(29.18,24.00)(29.75,24.00)%
+\qbezier[3](29.75,24.00)(30.32,24.00)(30.90,24.00)%
+\qbezier[7](30.90,24.00)(32.05,24.00)(33.20,24.00)%
+\qbezier[7](33.20,24.00)(34.35,24.01)(35.50,24.04)%
+\qbezier[7](35.50,24.04)(36.65,24.07)(37.80,24.19)%
+\qbezier[11](37.80,24.19)(39.52,24.37)(41.25,24.89)%
+\qbezier[11](41.25,24.89)(42.97,25.42)(44.70,26.35)%
+\qbezier[11](44.70,26.35)(46.42,27.30)(48.15,28.60)%
+\qbezier[14](48.15,28.60)(50.45,30.34)(52.75,32.49)%
+\qbezier[18](52.75,32.49)(55.62,35.19)(58.50,38.11)%
+\qbezier[22](58.50,38.11)(61.95,41.60)(65.40,44.96)%
+\qbezier[22](65.40,44.96)(68.85,48.29)(72.30,51.27)%
+\qbezier[29](72.30,51.27)(76.90,55.23)(81.50,58.47)%
+\qbezier[36](81.50,58.47)(87.25,62.50)(93.00,65.53)%
+\qbezier[36](93.00,65.53)(98.75,68.57)(104.50,70.82)%
+\qbezier[55](104.50,70.82)(113.12,74.18)(121.75,76.32)%
+\qbezier[55](121.75,76.32)(130.38,78.47)(139.00,79.83)%
+\qbezier[73](139.00,79.83)(150.50,81.63)(162.00,82.61)%
+\qbezier[73](162.00,82.61)(173.50,83.60)(185.00,84.14)%
+\qbezier[73](185.00,84.14)(196.50,84.68)(208.00,84.98)}%
+{\color{plum}\linethickness{0.85pt}%
+\qbezier[3](24.00,24.00)(24.57,24.00)(25.15,24.00)%
+\qbezier[3](25.15,24.00)(25.73,24.00)(26.30,24.00)%
+\qbezier[3](26.30,24.00)(26.88,24.00)(27.45,24.00)%
+\qbezier[3](27.45,24.00)(28.02,24.00)(28.60,24.00)%
+\qbezier[3](28.60,24.00)(29.18,24.00)(29.75,24.02)%
+\qbezier[3](29.75,24.02)(30.32,24.03)(30.90,24.11)%
+\qbezier[7](30.90,24.11)(32.05,24.23)(33.20,24.93)%
+\qbezier[7](33.20,24.93)(34.35,25.65)(35.50,27.16)%
+\qbezier[11](35.50,27.16)(36.65,28.68)(37.80,30.85)%
+\qbezier[23](37.80,30.85)(39.52,34.15)(41.25,38.13)%
+\qbezier[25](41.25,38.13)(42.97,42.08)(44.70,45.98)%
+\qbezier[23](44.70,45.98)(46.42,49.86)(48.15,53.32)%
+\qbezier[26](48.15,53.32)(50.45,57.93)(52.75,61.59)%
+\qbezier[24](52.75,61.59)(55.62,66.15)(58.50,69.36)%
+\qbezier[22](58.50,69.36)(61.95,73.19)(65.40,75.61)%
+\qbezier[22](65.40,75.61)(68.85,78.04)(72.30,79.55)%
+\qbezier[29](72.30,79.55)(76.90,81.55)(81.50,82.60)%
+\qbezier[36](81.50,82.60)(87.25,83.90)(93.00,84.47)%
+\qbezier[36](93.00,84.47)(98.75,85.06)(104.50,85.31)%
+\qbezier[55](104.50,85.31)(113.12,85.69)(121.75,85.79)%
+\qbezier[55](121.75,85.79)(130.38,85.91)(139.00,85.94)%
+\qbezier[73](139.00,85.94)(150.50,85.98)(162.00,85.99)%
+\qbezier[73](162.00,85.99)(173.50,86.00)(185.00,86.00)%
+\qbezier[73](185.00,86.00)(196.50,86.00)(208.00,86.00)}%
+{\color{rust}\linethickness{0.85pt}%
+\qbezier[3](24.00,24.00)(24.57,24.00)(25.15,24.00)%
+\qbezier[3](25.15,24.00)(25.73,23.99)(26.30,24.01)%
+\qbezier[3](26.30,24.01)(26.88,23.94)(27.45,24.71)%
+\qbezier[12](27.45,24.71)(28.02,25.53)(28.60,28.56)%
+\qbezier[26](28.60,28.56)(29.18,31.68)(29.75,36.98)%
+\qbezier[38](29.75,36.98)(30.32,42.31)(30.90,48.88)%
+\qbezier[85](30.90,48.88)(32.05,62.33)(33.20,75.67)%
+\qbezier[74](33.20,75.67)(34.35,88.74)(35.50,98.85)%
+\qbezier[54](35.50,98.85)(36.65,108.86)(37.80,115.74)%
+\qbezier[48](37.80,115.74)(39.52,125.91)(41.25,130.82)%
+\qbezier[21](41.25,130.82)(42.97,135.77)(44.70,137.55)%
+\qbezier[11](44.70,137.55)(46.42,139.38)(48.15,139.43)%
+\qbezier[14](48.15,139.43)(50.45,139.48)(52.75,137.98)%
+\qbezier[18](52.75,137.98)(55.62,136.12)(58.50,133.43)%
+\qbezier[22](58.50,133.43)(61.95,130.23)(65.40,126.93)%
+\qbezier[22](65.40,126.93)(68.85,123.67)(72.30,120.70)%
+\qbezier[29](72.30,120.70)(76.90,116.76)(81.50,113.53)%
+\qbezier[36](81.50,113.53)(87.25,109.50)(93.00,106.47)%
+\qbezier[36](93.00,106.47)(98.75,103.43)(104.50,101.18)%
+\qbezier[55](104.50,101.18)(113.12,97.82)(121.75,95.68)%
+\qbezier[55](121.75,95.68)(130.38,93.53)(139.00,92.17)%
+\qbezier[73](139.00,92.17)(150.50,90.37)(162.00,89.39)%
+\qbezier[73](162.00,89.39)(173.50,88.40)(185.00,87.86)%
+\qbezier[73](185.00,87.86)(196.50,87.32)(208.00,87.02)}%
+{\color{deepblue}\linethickness{0.85pt}%
+\qbezier[3](270.00,24.05)(270.00,24.09)(270.00,24.31)%
+\qbezier[7](270.00,24.31)(270.00,24.66)(270.01,26.65)%
+\qbezier[19](270.01,26.65)(270.02,28.72)(270.12,32.89)%
+\qbezier[31](270.12,32.89)(270.21,37.10)(270.56,42.76)%
+\qbezier[57](270.56,42.76)(271.06,51.36)(272.54,60.72)%
+\qbezier[56](272.54,60.72)(274.05,69.99)(276.67,78.28)%
+\qbezier[48](276.67,78.28)(279.30,86.52)(282.79,93.28)%
+\qbezier[49](282.79,93.28)(287.49,102.26)(292.97,108.79)%
+\qbezier[43](292.97,108.79)(299.82,116.92)(306.68,122.22)%
+\qbezier[49](306.68,122.22)(314.88,128.57)(322.09,132.35)%
+\qbezier[41](322.09,132.35)(329.26,136.16)(335.21,138.45)%
+\qbezier[44](335.21,138.45)(343.11,141.48)(349.08,143.02)%
+\qbezier[40](349.08,143.02)(356.52,144.95)(361.73,145.78)%
+\qbezier[28](361.73,145.78)(366.95,146.64)(370.64,147.00)%
+\qbezier[28](370.64,147.00)(376.14,147.56)(379.46,147.70)%
+\qbezier[17](379.46,147.70)(382.81,147.87)(384.86,147.91)%
+\qbezier[13](384.86,147.91)(387.60,147.97)(389.04,147.98)%
+\qbezier[7](389.04,147.98)(390.51,147.99)(391.30,148.00)%
+\qbezier[3](391.30,148.00)(392.09,148.00)(392.52,148.00)%
+\qbezier[3](392.52,148.00)(393.16,148.00)(393.40,148.00)%
+\qbezier[3](393.40,148.00)(393.73,148.00)(393.82,148.00)}%
+\put(306.68,122.22){\color{deepblue}\circle*{3}}%
+\put(302.68,129.22){\makebox(0,0)[r]{\(0.3\)}}%
+\end{picture}
+\caption{A single influx seen on the diffusion clock. Left, the response
+\(K_\alpha\) in \eqn{76} rises above one at depth \(2/3\).
+Right, for a jump of size \(\log 2\) set \(z_\alpha=\log(1+K_\alpha)/\log 2\).
+Both coordinates increase from zero to one, but their joint path leaves the
+diagonal segment. The dot marks \(\pi^2v=0.3\). The numerical curves illustrate \eqn{93}.}
+\label{fig:profiles}
+\end{figure}
+\clearpage
+\pdfbookmark[1]{Guide to the proofs}{guide}
+\section*{Guide to the proofs}
+\newcommand{\reading}[2]{\noindent\makebox[2.3em][r]{\ref{sec:#1}.\enspace}%
+\hyperref[sec:#1]{#2}\nobreak\dotfill\nobreak\pageref{sec:#1}\par}
+\begingroup
+\setlength{\parskip}{2pt}
+\noindent\textbf{Scalar fronts}\par\smallskip
+\reading{1}{Fields and deterministic waves}
+\reading{2}{Exponential tests and the early bound}
+\reading{3}{Stopping times and parabolic comparisons}
+\reading{4}{The first sine projection}
+\reading{5}{Lower bounds and persistence}
+\reading{6}{Occupation, containment and drawdowns}
+\reading{7}{Transmission and the visible profile}
+\reading{8}{The increment law and convergence in \(M_1\)}
+\reading{9}{Inversion and centering, including a degenerate rear}
+\reading{10}{Starting the centered mass at time zero}
+\reading{11}{Fractional depths}
+\reading{12}{Whole-line crossings and moments}
+\reading{13}{Failure of tightness beyond the midpoint}
+\reading{14}{Fixed microscopic thresholds and the support}
+\medskip
+\noindent\textbf{Cooperative fronts with nonlocal regulation}\par\smallskip
+\reading{15}{The model, observations and main results}
+\reading{16}{Weak solutions and the scalar projection}
+\reading{17}{The adjoint wave and vector exponential test}
+\reading{18}{Localization and control of downward motion}
+\reading{19}{Propagation, type mixing and the physical wave}
+\reading{20}{Conditional increments}
+\reading{21}{Marker positions and the initial interval}
+\medskip
+\noindent\textbf{Depth thresholds and the path of a jump}\par\smallskip
+\reading{22}{Scalar and strong vector \(M_1\)}
+\reading{23}{The tip at a deterministic time}
+\reading{24}{A randomly selected mesh time and transfer to the scalar class}
+\reading{25}{Oriented curves, \(L^p\) convergence and the \(M_2\) boundary}
+\medskip
+\reading{scope}{Why the state space and the mass convention matter}
+\endgroup
+\clearpage
 \section{Fields and deterministic waves}\label{sec:1}
 
 Throughout, use one enlarged horizon \(H T\), with \(H> C_*+S+4\), increasing this
@@ -1894,7 +2143,7 @@ two independent copies, integrate the second copy to center, first on the box wi
 Equivalently use Jensen's inequality for the supremum on the truncated box. This proves
 the same centered rear assertion.
 
-\subsection{Centering and completion of the proof of Theorem 1}
+\subsection{Centering and completion of the proof of Theorem 1}\label{sub:rear}
 
 Here are details of the last centering step for a degenerate rear. Take two independent
 copies and subtract their masses at the same time. In moving coordinates the difference
@@ -2654,6 +2903,1868 @@ equality in law, each of the two tail probabilities for a single copy has limit
 superior at least \(\delta_*^2/2\). This bound is independent of \(B\). Letting
 \(B\to\infty\) proves \thm{5}.\hfill\(\square\)
 
+\clearpage
+\section{Cooperative fronts with nonlocal regulation}\label{sec:15}
+
+Consider a population in finitely many habitats along a line. Individuals switch habitats, the
+habitats have different growth and sampling rates, and crowding in a habitat may depend on a
+spatial average. A rare advance need not have the equilibrium mix of types. In fact the quadratic
+variation seen by a weighted total at the tip can depend on the type responsible for that advance.
+We choose the test in each type separately to isolate a single scalar amplitude.
+
+All parameters, the number of types, the kernels, the sampling law and the initial profile are
+fixed as \(n\to\infty\). In particular the spectral gap may be small but stays fixed. We use the
+time and length scales from the scalar argument. From here on, \(B\) denotes a matrix, \(\mathsf
+B_*\) controls the strip width and \(\Xi_j\) denotes the mass scale near the tip. The matrix
+\(\sigma\) is a noise coefficient, in contrast to the scalar variance convention in the
+introduction.
+
+\subsection{Equation and observations}
+
+Write vectors as columns, use the coordinate order and let \(\mathbf{1}\) denote the all-ones
+vector. Fix a finite number \(m_0\ge1\) of types. In normalized units the Itô equation is
+\begin{equation}\label{eq:60}
+ \begin{aligned}
+ du&=(u_{xx}+F(u,\mathcal{K}u))\,dt+n^{-1/2}\sigma(u,\mathcal{K}u)\,dW,\\
+ (\mathcal{K}u)_i(x)&=\int u_i(x-z)\,K_i(dz).
+ \end{aligned}
+\end{equation}
+The components of \(W\) are independent space-time white noises of Lebesgue intensity. Each \(K_i\)
+is a fixed probability measure on the line, with no moment condition. The fields take values in the
+cube \(E=[0,1]^{m_0}\). Impose the following fixed assumptions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(F\) is \(C^2\) on the two cubes, cooperative in the first argument (off-diagonal partials
+nonnegative) and nondecreasing in the second. \(F(\mathbf{1},\mathbf{1})=0\) and
+\(F_i(a\mathbf{1},0)\ge d_0 a(1-a)\) on \(0\le a\le1\), for some \(d_0>0\).
+\item \(B\) is an irreducible Metzler matrix of spectral bound 1. For some \(b_0>0\) with \(B+b_0
+I\) nonnegative and some \(C\),
+\begin{equation}\label{eq:61}
+ 0\le R(x,z):=Bx-F(x,z)\le C|x|_1(B+b_0 I)x \qquad (x,z\in E).
+\end{equation}
+In particular the linearization at zero is \(B\). For \(0<\theta<1\) and \(x_i>0\) require
+\(F_i(\theta x,\theta z)>\theta F_i(x,z)\).
+\item \(\sigma\) is continuous with finitely many columns, its \(i\)th row zero on \(x_i=0,1\). For
+some \(\gamma_i>0\) its covariance satisfies, uniformly in \(z\),
+\begin{equation}\label{eq:62}
+ G(x,z)=\sigma\sigma^\top=\operatorname{diag}(\gamma_i x_i)+o(|x|_1)
+ \quad (x\longrightarrow0).
+\end{equation}
+In particular cross-covariances in the bulk are allowed. All norms in this estimate are equivalent.
+\item The deterministic measurable initial profile in \(E\) has positive integral of its coordinate
+sum and \(|u_0(x)|_1\le C e^{-\lambda x}\) for \(x\ge0\), with \(\lambda>1\). It may have a compact
+seed in only one type. No monotonicity is imposed.
+\end{enumerate}
+
+By~\eqn{61}, \(F(0,z)=0\). The lower bound at \(a=1\) and monotonicity in \(z\) imply \(0\le
+F_i(\mathbf{1},0)\le F_i(\mathbf{1},z)\le F_i(\mathbf{1},\mathbf{1})=0\). The identity
+\(F(\mathbf{1},z)=0\) will control the rear even for kernels with heavy tails.
+
+Consider any cube-valued weak Walsh solution, using the continuous positive-time version. Write
+\(l,r>0\) for the Perron vectors
+\[
+ l^\top B=l^\top,\quad Br=r,\quad l^\top\mathbf{1}=l^\top r=1.
+\]
+For each fixed nonnegative row of weights \(w^\top\) with \(w^\top\mathbf{1}=1\) (including a
+single type), observe \(u^w=w^\top u\). Set
+\[
+ \ell=\log n,\quad T=\ell^3,\quad L=\ell+3\log\ell,\quad k=\pi/L,\quad
+ c=\sqrt{1-k^2},\quad d=3\log L.
+\]
+All statements are as \(n\to\infty\). For each position \(P\) write
+\(\Delta P(s)=P(h+Ts)-P(h)\) and \(Z_P=\Delta P-\mathbb E\Delta P\) on \([0,S]\), \(S>0\) fixed.
+Unless specified, take a deterministic anchor \(b_*L^2\le h=h_n\le C_*T\) with fixed positive
+constants. Use
+\[
+ \begin{aligned}
+ M^w(t)&=ct+\int_{ct}^\infty u^w(t,x)\,dx,\\
+ P^w_q(t)&=\sup\{x\ge ct:u^w(t,x)\ge q\},\\
+ Q^w_q(t)&=\sup\{x\ge ct:\int_x^\infty u^w(t,v)\,dv\ge q\},\\
+ E^w(t)&=\sup\{x\ge ct:u^w(t,x)>0\}.
+ \end{aligned}
+\]
+The empty-set convention is \(ct\). Use raw values at deterministic times. For path statements
+about inverses and endpoints, fix in advance a sequence of finite deterministic partitions
+\(\mathcal G_n\) containing both endpoints and having maximum gap at most \(1/T\) in scaled time.
+Interpolate linearly after centering. All markers in a joint statement use the same field, anchor
+and mesh.
+
+\subsection{Fluctuations and depth thresholds}
+
+\begin{theorem}[Cooperative fronts]\label{thm:6}
+Assign depth \(0\) to the masses, the fixed levels \(0<q<1\), the fixed inverse masses \(q>0\), and
+either inverse with \(q_n\to0\), \(-\log q_n=o(\ell)\). Assign depth \(\alpha\) to either inverse
+with \(q_n=n^{-\alpha+o(1)}\), \(0<\alpha<1\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For any fixed list of \(d_*\) such markers, the centered displacements converge jointly in
+finite-dimensional law to the same mean-zero Lévy path \(\mathcal L_0\) in every coordinate. It has
+no Brownian part. With the exponent in~\eqn{1}, the joint limit satisfies
+\begin{equation}\label{eq:63}
+ \mathbb E \exp\!\left(i\sum_{j=1}^{d_*} \xi_j \mathcal L_0(s)\right)
+   =\exp\!\left\{s\psi_0\!\left(\sum_{j=1}^{d_*}\xi_j\right)\right\}.
+\end{equation}
+\item Scalar \(M_1\) tightness holds exactly for \(\alpha\le1/2\), including approaches to the
+midpoint from either side. In this range there is convergence in the finite product of scalar
+\(M_1\) spaces. Strong vector \(M_1\) tightness holds exactly when all depths are equal and at most
+\(1/2\). In that case the centered coordinates are uniformly \(o_{\mathbb P}(1)\) apart. No
+individual sequence of these continuous paths converges in law in \(J_1\).
+\item For the masses alone the conclusion holds for every \(0\le h\le C_*T\), including zero. For
+the saturated step \(u_{0,i}(x)=\one_{\{x\le0\}}\) for all \(i\) one may also take the full signed mass
+\(\int_{\mathbb R}(u^w(t,x)-\one_{\{x\le0\}})\,dx\).
+\item There is a drift \(\beta\) specified in~\eqn{78} below such that for \(b_* L^2\le h\le
+C_*T\), uniformly in \(s\in[0,S]\),
+\begin{equation}\label{eq:64}
+ \mathbb E\Delta P(s)=2cTs+\beta s+
+ \log\frac{J_\alpha((h+Ts)/L^2)}{J_\alpha(h/L^2)}+o(1).
+\end{equation}
+The positive functions \(J_\alpha\) are given in~\eqn{76}. In particular the adjustment on the
+\(L^2\) clock can depend on depth even though the centered finite-dimensional limit does not.
+\end{enumerate}
+\end{theorem}
+
+On the mesh write \(\|Z\|_\infty=\max_{s\in\mathcal G_n}|Z(s)|\) and \(\osc Z=\max_{\mathcal
+G_n}Z-\min_{\mathcal G_n}Z\). These functionals are unchanged by linear interpolation.
+
+\begin{theorem}[The microscopic edge]\label{thm:7}
+For either inverse, let \(q_n>0\) satisfy \(\log^+(nq_n)=o(L)\). Alternatively take the support
+endpoint \(E^w\). For every deterministic mesh function \(d_n\), both \(\|\Delta P-d_n\|_\infty\)
+and \(\osc(\Delta P-d_n)\) fail to be tight. This holds also for the scalar equation in the
+introduction, with its own normalization, cutoff and observation conventions.
+\end{theorem}
+
+This covers sequences whose depth tends to one from either side and all smaller thresholds. It
+concerns absolute size and oscillation. It gives no one-time microscopic distribution or assertion
+about the positive maximum alone.
+
+\thm{8} below identifies the ordered curve at every jump and gives the corresponding \(L^p\) and
+\(M_2\) statements for both models. For example a jump of size \(\log 2\) gives the increment
+\(\log(1+K_\alpha(v))\) at elapsed time \(v\) on the diffusion scale. Different depths sample the
+same input at the same \(v\). The four values in Table~\ref{tab:response} already distinguish
+different inner depths and an overshoot in the outer half.
+
+\begin{table}[htbp]
+\centering
+\caption{Response to a concentrated input at \(\pi^2v=1\). The final value of \(K_\alpha\) is one. The intervals include the omitted sine modes.}\label{tab:response}
+\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Depth & Enclosure for \(K_\alpha(v)\) & Position relative to the final value\\
+\midrule
+\(0\)   & \([0.803865,0.803876]\) & Below\\
+\(1/3\) & \([0.900420,0.900431]\) & Below\\
+\(1/2\) & \([0.998988,0.998999]\) & Below\\
+\(2/3\) & \([1.099569,1.099580]\) & Above\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Examples and scaling}
+
+Let \(Q\) be any irreducible rate matrix with row sums zero. Take
+\[
+ F_i(x,z)=(Qx)_i+x_i(1-x_i)[\rho_i-\epsilon_i x_i(1-z_i)],
+ \quad \rho_i>0,\quad 0\le\epsilon_i<\rho_i/2.
+\]
+Use independent variances \(\gamma_i x_i(1-x_i)\). Here \(B=Q+\operatorname{diag}\rho\) before
+normalization. The loss is \(x_i^2[\rho_i+\epsilon_i(1-x_i)(1-z_i)]\), giving~\eqn{61} after
+choosing \(b_0\) so the shifted diagonal is positive. The local lower comparison holds with
+\(d_0=\min_i(\rho_i-\epsilon_i)\) before normalization. In \(F_i(\theta x,\theta z)/\theta\) the
+extra loss, divided by \(x_i^2\) when \(x_i>0\), is \(\epsilon_i\theta(1-\theta x_i)(1-\theta
+z_i)\), whose derivative is at least \(-2\epsilon_i\). Thus strict subhomogeneity holds. This
+example includes long-range cooperative feedback through two-sided power-law kernels. It also
+includes local coupled logistic equations. Even for the local example \(l^\top R=\sum l_i\rho_i
+u_i^2\) need not be determined by \(l^\top u\), and the linearized projected variance is \(\sum
+l_i^2\gamma_i u_i\). Treating the latter as a constant times \(l^\top u\) at a rare tip would
+misidentify the test.
+
+For common diffusivity \(D>0\), Perron growth \(\lambda_0>0\) and noise \(N^{-1/2}\sigma\), take
+\(t'=\lambda_0t\), \(x'=x\sqrt{\lambda_0/D}\), \(n=N\sqrt{D\lambda_0}\), divide the reaction by
+\(\lambda_0\) and push the kernels forward by the spatial rescaling. The white-noise factor follows
+by change of Lebesgue intensity. Use the normalized cutoff and mesh. Positions and inverse-mass
+thresholds in physical units carry the factor \(\sqrt{D/\lambda_0}\), density thresholds are
+unchanged. The laboratory clock is \(T/\lambda_0\).
+
+The nonlocality here is in regulation. Fractional dispersal and unequal diffusion matrices require
+other arguments.
+
+\paragraph{The restriction to one space dimension.} In spatial dimension \(d_s\ge2\), a continuous
+bounded Walsh mild field with local space-time white noise cannot have a positive noise variance at
+a deterministic positive-time point with positive probability. Indeed continuity of the variance
+there would bound it below on a backward cylinder on that event. The squared stochastic-integrand
+norm dominates a positive multiple of
+\[
+ \int_0^\varepsilon\int_{|z|\le\sqrt v} p_v(z)^2\,dz\,dv
+ =C_{d_s}\int_0^\varepsilon v^{-d_s/2}dv=\infty,
+\]
+which contradicts the Walsh integral requirement. By a countable dense set and continuity, the
+variance must vanish everywhere at positive times. For scalar noise positive on \((0,1)\), a
+continuous field would then be constant in space-time at one endpoint, incompatible with a front
+trace. This obstruction is specific to the stated random-field interpretation. It says nothing
+against a regularized or spatially correlated model.
+
+\subsection{How the scalar estimates enter the proof}
+
+Laboratory time is denoted by \(t\). The stops \(\rho,\sigma_a,\tau_a\) and the seed time
+\(\varsigma\) are in laboratory units. Stops \(G_n\) for the process \(A^n_s=A(Ts)\) are in scaled
+units. In particular an estimate for a deterministic \(s\) cannot be evaluated at \(G_n\) without a
+separate stopping argument. For a rise beginning at laboratory time \(t_*\), the two clocks are
+related by
+\[
+\begin{array}{rccc}
+\text{laboratory time} & t_* &\longrightarrow& t_*+v\ell_I^2\\
+ &\downarrow &&\downarrow\\
+\text{observation time} &(t_*-h)/T &\longrightarrow&
+ (t_*-h)/T+v\ell_I^2/T
+\end{array}
+\]
+where \(\ell_I\sim L\) is the strip length. For fixed \(v\) the elapsed
+observation time \(v\ell_I^2/T\) tends to zero. A whole limiting curve can therefore occur at a single observation time.
+
+\begin{table}[htbp]
+\centering
+\caption{Passage from one type to several. Each row lists the scalar argument and the additional step required for systems.}\label{tab:transfer}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}@{}}
+\toprule
+Scalar input & System argument\\
+\midrule
+Half-wave and tests,~\eqn{3}--\eqn{4} & Use the transposed growth matrix and cancel the variance
+componentwise in \sect{17}.\\
+Strip estimates,~\eqn{5}--\eqn{32} & Retain the gap-dependent width and propagate a mixed seed to
+each type in \sect{18}.\\
+Boundary inputs,~\eqn{33}--\eqn{39} & Remove the other type modes and compare entire solutions by
+their ratios in \sect{19}.\\
+Increment and position laws,~\eqn{41}--\eqn{49},~\eqn{55} & Separate the two wave slopes and
+recover each weighted inverse in Sections~\ref{sec:20}--\ref{sec:21}.\\
+Short intervals and support,~\eqn{57}--\eqn{59} & Locate each rise, estimate the moving tip and
+test a seed backwards in Sections~\ref{sec:22}--\ref{sec:25}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Weak solutions, projections and short-time comparison}\label{sec:16}
+
+The assumptions give a nonempty solution class. Here are details to avoid relying on comparison for
+systems driven by common rough noises. Approximate the rows of \(\sigma\) uniformly by multilinear
+interpolation on finer cube grids, preserving zero rows on the prescribed faces. Clamp the two
+arguments of the coefficients, using the convolution of the clamped field. Smooth each driving
+noise only in space by convolution with a smooth probability density of compact support shrinking
+to zero. Smooth the initial data by heat flow. At fixed regularization the Lipschitz mild equation
+is obtained by Picard iteration in the supremum of the pointwise second-moment norms, first on
+short intervals. The usual heat kernel bounds and Jensen for \(\mathcal{K}\) give the contraction.
+
+The approximations stay in the cube. At a negative coordinate the clamped drift of that coordinate
+is nonnegative by cooperativity and \(F(0,z)=0\), and the noise row vanishes. At a coordinate above
+1 the reverse sign holds. Apply the convex negative-part-square and excess-over-one-square tests,
+integrated with weight \(\exp(-\sqrt{1+x^2})\). The Laplacian costs at most a constant times the
+weighted integral since the second derivative of the weight is bounded by that weight times a
+constant. More explicitly one may first smooth the field spatially, use convex \(C^2\)
+approximations with bounded second derivative, integrate by parts dropping the negative gradient
+term, then remove field smoothing and the convex approximation in this order. For the first limit
+the noise coefficient at each point is an \(L^2\) function of the driving space variable with
+bounded norm at fixed regularization, so local \(L^2\) approximation and the weight justify passing
+the trace. The limiting noise trace on either exterior and at the boundary is zero. Gronwall gives
+invariance.
+
+\paragraph{Passage to white noise.} For tightness the noise covariance of a deterministic spatial
+test is bounded by a constant times its squared \(L^2\) norm, by convolution contraction. For the
+free heat kernel \(p_s\), generator \(\partial_{xx}\), the integrated squared difference of two
+terminal heat tests on a bounded horizon is \(O(|\Delta x|+\sqrt{|\Delta t|})\), by Fourier
+transformation, extending the tests by zero past their terminal times. Bounded drift gives the
+analogous continuity by integrated \(L^1\) differences. Martingale moment inequalities and compact
+exhaustion give tightness locally uniformly at positive times. The tails of each probability kernel
+can first be cut at fixed distance and then restored uniformly. For compact smooth tests the
+mollified bracket uses the inner product of the mollified products of each test and its noise row.
+These converge in space-time \(L^2\) on bounded horizons under local uniform realization,
+discarding an initial interval of length \(\varepsilon\) at cost \(O(\varepsilon)\) in the bracket.
+Passing the martingale and product identities gives the covariance \(G/n\) and the specified
+initial trace. The orthogonal martingale measure representation follows by applying the measurable
+matrix pseudoinverse of \(\sigma/\sqrt n\) and filling the complementary projector with independent
+white noises. The resulting tests have deterministic white brackets. This also follows by first
+truncating the pseudoinverse on singular values away from zero and taking the martingale isometry
+limit. Heat testing recovers~\eqn{60}. The same increment estimates give continuous positive-time
+versions for all solutions. Uniqueness in law is unnecessary.
+
+\paragraph{The dominant component.} Use the frame \(y=x-2ct+d\) and write \(U\) for the vector in
+that frame. Set
+\[
+ V=l^\top U,\quad z=e^{cy}V,\quad \mathcal R=l^\top R(U,\mathcal{K}U),
+ \quad g=l^\top G l .
+\]
+There are fixed constants such that
+\begin{equation}\label{eq:65}
+ 0\le\mathcal R\le C V^2,\qquad g\le C V,\qquad g\ge c_0 V
+ \ \text{for small }V,\qquad 0\le U_i\le C V.
+\end{equation}
+In particular the drift of \(V\) is \(V_{yy}+2cV_y+V-\mathcal R\) and that of \(z\) is \(z_{yy}+k^2
+z-e^{cy}\mathcal R\). The aggregated local variance is generally a random function of all types.
+Write \(V_{\rm lab}=l^\top u\). Its conditional mean from time \(s\) to \(t\) is bounded above by
+\(e^{t-s}P_{t-s}V_{\rm lab}(s)\), with \(P\) the heat semigroup. Thus \(e^{-k^2 t}\int z\) is a
+nonnegative supermartingale. Repeating with a tilt strictly between \(c\) and the initial decay
+exponent and first working at rational times gives almost surely uniform right-tail cutoff removal
+for each fixed finite horizon, by lower semicontinuity. The left tails use boundedness. All
+pairings below have continuous versions, including at the initial trace.
+
+Let \(\bar u\) be the deterministic solution with the same data. Its cube invariance follows by the
+same drift argument. If \(i_0=(\log L)^{12}\) and \(t_e=i_0^2\), then with failure probability
+smaller than every inverse power of \(L\),
+\begin{equation}\label{eq:66}
+ \sup_{t\le t_e,\ |x|\le L^5}|u(t,x)-\bar u(t,x)|\le e^{-2L/5}.
+\end{equation}
+Indeed on the entire line the supremum in \(x\) of the pointwise \(L^p(\Omega)\) norm of the
+difference is at most \(C_p n^{-1/2}(1+t)^{1/4} e^{Ct}\) by Minkowski, the Lipschitz drift,
+probability convolution and Gronwall. In the difference the initial heat trace cancels. The
+increment estimates above have at most polynomial horizon losses for bounded drift and noise. A
+mesh \(e^{-20L}\) in the box, followed by dyadic refinement with allowances proportional to
+\(2^{-j/8}e^{-2L/5}\), proves~\eqn{66} by the moment bound with, for example, \(p=2000\). This
+argument places no exponential-tail assumption on \(K_i\).
+
+\section{A vector exponential test}\label{sec:17}
+
+Let \(p^0\) be the increasing scalar half-wave from \sect{1},~\eqn{3}, solving
+\((p^0)''-2c(p^0)'+p^0-(p^0)^2=0\) with endpoints 0 and 1 on \([0,\infty)\). By the estimates there, \((p^0)'(0)\asymp e^{-cL}\),
+\[
+ e^{c(L-y)}p^0(y)\asymp \min(y,1+L-y)\ (0\le y\le L),
+ \qquad p^0(y)\asymp1\ (y\ge L).
+\]
+The correct half-wave for~\eqn{60} is a column \(p\) satisfying
+\begin{equation}\label{eq:67}
+ p''-2cp'+B^\top p-\Gamma(p)=0,\qquad
+ \Gamma_i(p)=\gamma_i p_i^2,\qquad p(0)=0.
+\end{equation}
+Extend it by zero on the negative half-line. There is a nondecreasing solution between two fixed
+positive multiples of \(l p^0\). In fact \(a l p^0\) has residual \(a l_i(1-a\gamma_i
+l_i)(p^0)^2\). Start the Dirichlet parabolic flow at the smaller subsolution, bounded above by the
+larger supersolution. Cooperativity, time comparison and translation comparison give monotonicity
+in time and space. Local parabolic regularity up to the fixed boundary gives a stationary limit.
+These flow comparisons follow also by adding a large diagonal constant on the bounded range and
+iterating the positive heat formula.
+
+Put \(D_L=r^\top p'(0+)\), \(W(y)=e^{-cy}p(y)/D_L\), \(s_L(y)=\sin(ky)/k\). Then \(D_L\asymp
+e^{-cL}\) by comparison at zero. We claim that for some \(a_{\rm d}>0,\delta>0\),
+\begin{equation}\label{eq:68}
+ \begin{gathered}
+ e^{cL}D_L\longrightarrow a_{\rm d},\qquad W'(0)=l+O(e^{-\delta L}),\\
+ W(y)=l s_L(y)+O(e^{-\delta(L-y)})\quad (0\le y\le L),\qquad
+ W_i(y)\asymp l_i e^{-c(y-L)}\quad(y\ge L).
+ \end{gathered}
+\end{equation}
+To prove this let \(\Pi=lr^\top\). Perron theory gives
+\(\|e^{(B^\top-I)t}(I-\Pi)\|\le C e^{-2\omega t}\) for some \(\omega>0\) (the estimate is trivial
+in dimension one). In the equation
+\[
+ W''+(B^\top-I+k^2 I)W=f_L,\qquad f_L=e^{-cy}\Gamma(p)/D_L
+\]
+the right side is bounded by \(C(1+|y-L|)^2e^{-c|y-L|}\). For \(r^\top W\) use the initial
+conditions \(0,1\) and the sine variation formula. On \([0,L]\) the correction is nonnegative and
+at most \(C(1+L-y)^2e^{-c(L-y)}\). For the complement use the negative of the killed half-line heat
+resolvent times the stable matrix semigroup. This identity follows by evolving the bounded
+stationary equation for arbitrarily long time. The integrated kernel is bounded by \(C
+e^{-\sqrt\omega|y-v|}\), by the free resolvent, and its inward derivative at zero by \(C
+e^{-\sqrt\omega v}\), by the hitting-density transform. This proves the two error estimates,
+decreasing \(\delta\) if needed.
+
+For the limit of \(e^{cL}D_L\), pass to any subsequence on which it tends to \(a'>0\). The reverse
+profiles \(p(L-x)\) converge along a further subsequence locally in \(C^2\) to a bounded positive
+\(P\) with
+\[
+ P''+2P'+B^\top P-\Gamma(P)=0,\qquad
+ e^xP(x)=a'[l x+O(e^{-\delta x})]\quad(x\ge0).
+\]
+Local derivative bounds follow from the bounded ODE by integrating on unit intervals. Two such
+limits, translated to equal leading slope, agree. Indeed their tilted difference is bounded, tends
+to zero at the left, and solves the linear stationary equation with matrix \(B^\top-I\) minus a
+nonnegative diagonal. On \([-J,K]\) compare both signs with \(l\) times the linear interpolant of
+the weighted boundary maxima of the absolute difference. This is valid by the cooperative maximum
+principle, or by adding a small strictly concave positive scalar barrier times \(l\). First send
+\(K\) and then \(J\) to infinity. Translating by \(h\) in \(P(x-h)\) changes the leading
+coefficient to \(a'e^h\) and introduces intercept \(-h a'e^h l\). Both original intercepts vanish.
+Thus the translation is zero and the limit is unique. This proves~\eqn{68}.
+
+\paragraph{Pointwise comparison on the strip.} Choose a fixed \(\mathsf B_*\ge10^4\) with
+\(\delta(\mathsf B_*-100)>10\). For \(|a|\le100\log L\), on \(I=[b,L-b]\), \(b=\mathsf B_*\log L\),
+\(\ell_I=L-2b\), define
+\(\phi(y)=\ell_I\sin(\pi(y-b)/\ell_I)/\pi\). One has the \emph{exact} coordinatewise inequality
+\begin{equation}\label{eq:69}
+ W(y-a)\ge l\,\phi(y)\qquad(y\in I).
+\end{equation}
+Indeed the distance to the nearer end in \([a,L+a]\) increases by at least \(b-|a|\). For a given
+nearer distance the normalized sine increases with interval length. On the longer interval the gain
+from just increasing the distance by \(b-|a|\) is at least \(L[1-\cos(\pi(b-|a|)/L)]/\pi\), by
+concavity. This is of order \((\log L)^2/L\) and dominates the error \(O(L^{-\delta(\mathsf
+B_*-100)})\) in~\eqn{68} in every coordinate. Small fixed spectral gaps may require a wider
+excluded strip. The weight difference on \(I\) is \(O(b)\) by endpoint differentiation. On
+\([a,L+100\log L]\setminus I\) the weight is \(O(b)\).
+
+Set \(p_a(y)=p(y-a)\), \(h_a=2np_a\), \(d_L=2nD_L\), \(l_L=W'(0)\), and
+\[
+ H_a=\int h_a^\top U,\quad F_a^\theta=\exp(-\theta H_a),\quad
+ A=\frac{2\pi^2}{\ell_I^3}\int_I\phi z,\qquad
+ \kappa_L=\frac{d_L \ell_I^3}{2\pi^2}\longrightarrow\kappa=\frac{a_{\rm d}}{\pi^2}.
+\]
+In particular \(T d_L\to2a_{\rm d}\) and \(H_a\ge\kappa_L e^{-ca}A\). Put
+\(J_a^{\rm tip}=2n\int\sum_i\gamma_i p_{a,i}^2 U_i\), \(V_a^{\rm tip}=2n\int p_a^\top G p_a\).
+Distributional differentiation at zero and Itô give
+\begin{equation}\label{eq:70}
+ \begin{aligned}
+ dH_a&=(d_L l_L^\top U(a)+J_a^{\rm tip}-\int h_a^\top R)\,dt+dM_a,\\
+ d[M_a]&=2 V_a^{\rm tip}\,dt,\\
+ dF_a^\theta&=\theta F_a^\theta[-d_L l_L^\top U(a)+\int h_a^\top R
+                +\theta V_a^{\rm tip}-J_a^{\rm tip}]\,dt-\theta F_a^\theta dM_a .
+ \end{aligned}
+\end{equation}
+Here and below coefficient arguments are the actual fields. Cutoff removal follows from \sect{16},
+the bounded tests at fixed \(n\) and \(G=O(V)\). At every point the densities of \(V_a^{\rm tip}\)
+and \(J_a^{\rm tip}\) satisfy the upper comparison by a fixed constant, and their ratio is
+\(1+o(1)\) uniformly where \(V\) is small and the denominator is positive. This follows because all
+\(p_{a,i}\) are comparable to the same scalar \(p^0(y-a)\). Where the denominator vanishes both
+vanish. This cancellation works for any local mixture of types.
+
+\section{Localizing the front and controlling downward motion}\label{sec:18}
+
+We adapt Sections~\ref{sec:2}--\ref{sec:6} to the projection \(V\), its tilt \(z\) and loss
+\(\mathcal R\). The scalar pairing identity~\eqn{4} is replaced by~\eqn{70}. The estimates use the
+inequalities in~\eqn{65} without assuming an autonomous equation for \(V\).
+
+Fix \(H>C_*+S+6\) and work through \(HT\). Put
+\[
+ \begin{gathered}
+ R_* =100\log L,\quad R_0=\eta\log L,\quad\eta=1/40,\quad
+ m=L^2\log^2 L,\quad s_0=10m,\\
+ b_e(t)=d-\tfrac32\log(1+\min(t,L^2)),\qquad
+ \mathcal B(t)=2ct-d+b_e(t).
+ \end{gathered}
+\]
+The notation \(R_0,R_*\) always refers to shift cutoffs, distinct from the vector loss \(R\). Let
+\(\sigma_a\) be the first \(H_a\ge1\) from \(i_0\) onward, including immediate hits. These times
+increase with \(a\).
+
+\subsection{Exits and parabolic estimates}\label{sub:18.1}
+
+First, uniformly for \(0\le a\le R_*\),
+\begin{equation}\label{eq:71}
+ \mathbb E H_a(i_0)\le C e^{-ca},\qquad
+ \int_{i_0}^{2L^2}\mathbb E V(t,a)\,dt/T\le C(1+a)e^{-ca}.
+\end{equation}
+These are the counterparts of~\eqn{5}. For the heat subsolution \(e^{-k^2t}\mathbb E z\) the moving
+boundary \(d-\frac32\log(1+t)\) has value at most \(CL^3(1+t)^{-3/2}\). To recall the argument, the
+first moment on its right about that boundary has derivative bounded above by this boundary cost
+plus \(3/(2+2t)\) times the zeroth moment. Free heat bounds on the total tilted mass give
+\(O(L^3)\) up to \(2L^2\). Freezing the boundary over the last half of the time and reflecting
+gives a zeroth moment at most \(C(L^3+\sup_{v\le t}M_1(v))/\sqrt{1+t}\) where \(M_1\) is the first
+moment. Indeed the initial points at distance \(z'\) have survival probability at most \(C z'/\sqrt
+t\), the boundary has bounded displacement and its input on this half interval has integral
+\(O(L^3/(1+t))\). Gronwall now bounds \(M_1\) by \(CL^3\). The reflected density at distance \(x\)
+is at most \(C xz'/t^{3/2}\). This gives the second bound, and \(W(y)\le C y\mathbf{1}\) for
+\(y\ge0\) gives the first. The same proof works for the deterministic equation.
+
+Use the auxiliary stop \(\rho\) of \sect{3}, with the following specifications. Stop the tilted
+mass at \(L^{110}\) through \(i_0\) and at \(\exp(100(1+H)L)\) throughout. Before these stops and
+\(\sigma_{R_*}\),
+\(\int_{-\infty}^{L-b/2}z\le L^{120}\), first by the mass bound, then by \(z\le e^{cy}\) up to
+\(R_*+1\) and the lower test weight thereafter. Denote by \(Z^{(j)}\) the \(l\)-projection of the tilted free noise convolutions of
+\emph{every} component restricted to \(y\le L-b_j/2\), \(b_j=2^j b\) for finitely many fixed \(j\)
+specified below, stopped at the preceding stops. Impose componentwise bounds \(L^{-2^j \mathsf B_*/20}\) in
+\([-L^5,L^5]\) and \(e^{-2L/5}\) for the unrestricted laboratory free convolutions. Include
+violations in \(\rho\). Then
+\(\mathbb P(\rho\le HT,\rho\le\sigma_{R_*})=O(L^{-60})\).
+Indeed the first stops use \sect{16}. A fixed tilted terminal test has bracket bounded by
+\[
+ C e^{2L}\int_0^{e^{-10L}}v^{-1/2}dv+
+ C L^{3-2^j \mathsf B_*/2+120}\int_{e^{-10L}}^{HT}v^{-1}dv
+ \le L^{-2\cdot 2^j \mathsf B_*/5}.
+\]
+Use~\eqn{65} and \(\|G\|\le C V\). The laboratory bound uses bracket \(O(\sqrt{HT}/n)\). The
+squared difference estimate of \sect{16} multiplied by \(C e^{2L}\) suffices for refinements of the
+same grid as in~\eqn{66}, now by the exponential inequality for martingales as in~\eqn{6}.
+Constants from the linear combination with \(l\) are harmless.
+
+Write \(\tau_a=\rho\wedge\sigma_a\), \(\tau_*=\tau_{R_*}\), \(\tau=\tau_{R_0}\). On each strip the
+tilted projection minus its free convolution \(Z\) satisfies the ordinary heat equation with
+potential \(k^2\), forcing \(-e^{cy}\mathcal R+k^2Z\). Laboratory subtraction leaves the actual
+reaction. Use the simultaneous version obtained by extending countably many weak identities by
+continuity as in~\eqn{7}. In particular the deterministic comparisons on random rectangles below
+involve no anticipative stochastic integrals. The projected lower comparison with \(v-Cv^2\) is
+valid since \(\mathcal R\le C V^2\). In tilted variables the difference potential against a
+nonnegative subsolution is bounded above by \(k^2\). The convolution errors are multiplied by
+bounded coefficients for bounded untilted subsolutions.
+
+For clarity we list the consequences used from~\eqn{8}--\eqn{15}. For times before \(\tau_*\) the
+unit-cylinder smoothing bound gives \(z\le L^{125}\) on \([-L,L-b]\) from time 1. From \(i_0\),
+\begin{equation}\label{eq:72}
+ \sup_{[b,L^4]} V\le L^{-400},\quad
+ \int_b^\infty V\le L^{-9000},\quad
+ n\int_{L^4}^\infty V\le L^{-400}.
+\end{equation}
+The second estimate uses the weight at \(b\), which exceeds \(L^{9000}\) with power slack, the last
+uses the exponential mass stop. For the first, apply unit laboratory smoothing on the preceding
+unit interval, using the weight at \(b-10\) or the early mass bound if it crosses \(i_0\). The
+smoothing estimate at spatial scale \(a'\) over duration comparable to \((a')^2\) bounds a
+subsolution by \(C/(a')\) times the maximal spatial integral of its positive part plus \(C(a')^2\)
+times the forcing bound, for \(1\le a'\lesssim L\). Average the two Dirichlet boundaries in bands a
+distance comparable to \(a'\) from the center. The initial heat density is \(O(1/a')\) and each
+boundary Poisson density is \(O(1/(a')^2)\).
+
+For \(2L^2\le t<\tau_a\), \(0\le a\le R_*\), the test bounds \(\int_a^{a+L/2}(y-a)z\le CTe^{ca}\)
+on the last \(L^2\) interval. Reflection from the left endpoint and averaging the right endpoint
+over \([a+L/3,a+L/2]\) give
+\(z(t,a+x)\le C e^{ca}(1+x)\) for \(0\le x\le L/6\). The right Poisson kernel is bounded by \(C
+x/L^3\) since a path must reach three quarters of the interval first. In~\eqn{70} at \(\theta=2\)
+the variance term dominates the tip loss on \([b,L^4]\) by~\eqn{62},~\eqn{72}. Below \(b\) the loss
+is at most \(C e^{-L/2}H_a\), above \(L^4\) it is \(O(L^{-400})\). Hence the drift of \(1-F_a^2\)
+is at most \(C d_L V(a)+O(L^{-400})\). Stopping,~\eqn{71} and the least surviving integer level
+yield, for \(\Pi_a(t)=\mathbb P(\sigma_a\le t,\sigma_a\le\rho)\) at integer \(a\),
+\[
+ \Pi_a(t)\le C(1+a)e^{-ca}+C L^{-390}+
+ C\int_{2L^2}^t\sum_{j=1}^a(1+a-j)e^{-c(a-j)}\Pi_{j-1}(s)\,ds/T .
+\]
+The integral is zero before its start. Multiply by \(e^{a/2}\) and use Gronwall on the finite
+maximum. Rounding down and using the bound on \(\rho\) gives
+\begin{equation}\label{eq:73}
+ \mathbb P(\tau_a\le HT)\le C e^{-a/2}+C L^{-60}.
+\end{equation}
+In particular the larger stop costs \(O(L^{-50})\).
+
+Put \(\lambda_I=\pi^2/\ell_I^2-k^2\) and \(\lambda=\lambda_I+C L^{-400}=O((\log L)/T)\).
+Zero-boundary evolution on \(I\) from \(s\ge i_0\) through \(t<\tau_*\) yields
+\begin{equation}\label{eq:74}
+ \begin{aligned}
+ A(t)&\ge e^{-\lambda(t-s)}A(s)-L^{-450},\\
+ z(t,y)&\ge(1-o(1))e^{-\lambda(t-s)}A(s)\phi(y)-L^{-450}
+                         \quad(t-s\ge m,\ y\in I).
+ \end{aligned}
+\end{equation}
+The first inequality follows by projection onto the first sine. The second uses the higher-mode bound
+\(\sum_{j\ge2}j^2 e^{-(j^2-1)\pi^2m/\ell_I^2}\). Boundary errors cost \(O(L)\) times their size by
+the stationary sine interpolant. All forcing errors accumulate at most \(O(T)\) times their size.
+These facts use~\eqn{72},~\eqn{65}, exactly the scalar potential hypotheses of~\eqn{15}.
+
+\subsection{Initial amplitude and shifts}\label{sub:18.2}
+
+Let \(A_{\rm in}\) denote the deterministic projection at \(i_0\). It lies in a fixed compact
+subinterval of \((0,\infty)\). Moreover
+\[
+ \begin{gathered}
+ A(i_0)-A_{\rm in}=o_{\mathbb P}(1),\qquad
+ \sup_{i_0\le t\le40m}|A(t)-A_{\rm in}|=o_{\mathbb P}(1),\\
+ H_a(i_0)-\kappa_L e^{-ca} A(i_0)=o_{\mathbb P}(1)
+ \qquad(a\text{ fixed}).
+ \end{gathered}
+\]
+Here~\eqn{66} suffices through \(y=\sqrt L\) and the free tilted heat majorant makes the remaining
+weighted tail negligible. The weight error \(O(b)\) costs \(O(b/\sqrt{i_0})\) by the moment
+estimate leading to~\eqn{71}. For the lower bound the projected deterministic solution at time 1
+dominates a small positive constant on \([-2,-1]\) in the laboratory by comparison with heat and
+bounded killing. Use the same seed on the event~\eqn{66}. On \([d-2c-3,L-b]\) evolve its small
+tilted step by the killed heat equation with potential \(k^2\). After untilting, the supremum is
+bounded by \(C\delta((1+s)^{-3/2}+L^{-3})\) at elapsed time \(s\), by reflection and the sine
+series. Multiplication by the exponential of minus \(C\) times its integrated supremum gives the
+lower subsolution of \sect{4}, with factor bounded below through \(HT\). At \(i_0\) distances
+comparable to \(\sqrt{i_0}\) give the lower projection by the reflected density lower bound of
+order \(1/i_0\). The last convergence follows from~\eqn{74} and stopping \(F_0^2\) at the first
+rise by fixed \(\varepsilon\) above \(A_{\rm in}\). Its expected loss is \(o(1)\)
+by~\eqn{70},~\eqn{72}, but~\eqn{69} forces a strict loss on a hit with at most \(o(1)\) expected
+gain otherwise. This works also through \(s_0+2TL^{-1/4}\) because for this duration \(D\) one
+still has \(D/T=o(1)\) and \(\lambda D=o(1)\).
+
+We need the following versions of~\eqn{18}--\eqn{21}. Let \(\mathcal E\) be survival of the large
+stop and~\eqn{66}, with further superpolynomial errors excluded when indicated. Write
+\(M_A=1+\sup_{[i_0,HT]} A\), \(A_{\min}=\inf_{[i_0,HT]} A\). On this event
+\begin{equation}\label{eq:75}
+ \begin{array}{ll}
+ V(t,b_e(t)+x)\le C M_A(1+x)e^{-cx},
+    & t\ge i_0,\ 0\le x\le L/10,\\
+ z(t,y)\le C(e^{ca}+A(t))(1+y-a),
+    & t\ge s_0,\ -R_0\le a\le R_*,\ a\le y\le b .
+ \end{array}
+\end{equation}
+The second estimate also holds before the stop. There exists a backward displacement \(P_-\le
+C_H\log L\), at most \(C+2x\) if \(A_{\min}\ge e^{-x}\), \(0\le x\le R_0\), such that \(V\) exceeds
+a fixed \(\delta_1>0\) on the unit interval \(b_e(t)-P_-+[1,2]\) for \(10m\le t\le HT\). Use zero
+displacement for \(t_{\rm f}\le t\le20m\) with fixed sufficiently large \(t_{\rm f}\). At
+observation times the projected lower bound extends to \(c_1 v e^{-cv}\) at these origins plus
+\(1\le v\le c_{b_*}L\) for a small fixed \(c_{b_*}>0\).
+
+Here is how the hypotheses of the pathwise arguments are met.
+
+\paragraph{Upper estimates.} For the first estimate of~\eqn{75}, the absorption argument of
+\sect{4} uses \(L^{-3}\int_{b_e(t)}^{L/3}(y-b_e(t))z\,dy\). Through \(i_0\) the bound follows
+from~\eqn{66} on this range and the deterministic estimate in~\eqn{71}. Thereafter freeze the left
+endpoint and average a right endpoint in \([L/5,L/4]\) over the preceding \(\min(t/2,L^2)\) units.
+Reflection and the intermediate-hit bound used above give the first estimate with \(M_A\) initially
+replaced by one plus the running supremum of the moment. Above \(2b\) the moment is bounded by
+\(CA\). Below \(2b\) its bound has coefficient \(O(b^3 i_0^{-3/2})=o(1)\) on that supremum. This is
+precisely the absorption in~\eqn{18}. For the second use smoothing at \(L/4\) and~\eqn{74} over
+\(2m\) to bound the right trace by \(CLA(t)+L^{-400}\). On \([a,L/4]\) the stationary sine
+interpolant from the two traces gives the estimate, with the initial term after time \(m\) smaller
+than every inverse power by the spectral gap.
+
+\paragraph{Lower input.} For the lower comparison the only reaction used in~\eqn{20}--\eqn{21} is
+\(v-Cv^2\). At distance \(u_t=\epsilon\min(\sqrt t,L)\), \(\epsilon\) fixed small, the seed lower
+solution on the preceding \(u_t^2\) units supplies \(z\ge c_2 e^{c b_e(t)}u_t\) through \(20m\) by
+reflection for small \(t/L^2\) and the positive inward heat derivative and first sine thereafter.
+For later times use~\eqn{74} with gap \(m\) at each time, shifting both origin and exponent left by
+\(2x+C\) when \(A_{\min}\ge e^{-x}\).
+
+\paragraph{Initialization and iteration on narrower strips.} The coarse estimate must hold even
+when \(A_{\min}\) is very small. From \(2m\) use blocks of length \(10^{-6}T\) with successively
+narrower intervals \(I_j=[b_j,L-b_j]\), \(\mathsf B_j=2^j\mathsf B_*\), \(b_j=\mathsf B_j\log L\).
+Write \(\phi_j\) for the first sine on \(I_j\) with inward slopes one. We claim that at each block
+start \(t_j\),
+\[
+ z(t_j,y)\ge L^{-\mathsf B_j/100}\phi_j(y)-L^{-\mathsf B_j/30}
+ \qquad(y\in I_j).
+\]
+For the first block the rounded error \(L^{-450}\) in~\eqn{74} need not suffice. Keep the original
+bound \(\|Z^{(0)}\|_\infty\le L^{-\mathsf B_*/20}\) from \(i_0\) to \(2m\). Define \(q=\mathcal
+R/V\) where \(V>0\) and \(q=0\) otherwise. Then \(0\le q\le CL^{-400}\) on \(I\)
+by~\eqn{65},~\eqn{72}. Since \(z\ge0\), setting \(w=z-Z^{(0)}\) gives
+\[
+ (\partial_t-\partial_{yy})w=(k^2-q)z
+ \ge (k^2-CL^{-400})w+(k^2-CL^{-400})Z^{(0)}.
+\]
+Thus \(CL^{-400}\) enters the damping exponent. The additive cost from the initial values, boundary
+data, forcing and restoration of the convolution is at most
+\[
+ C_H(1+L+T)L^{-\mathsf B_*/20}\le L^{-\mathsf B_*/25}.
+\]
+The fixed lower bound on \(A(i_0)\) on the seed event, \(\lambda m=o(1)\) and the higher-mode
+estimate in~\eqn{74} now give
+\[
+ z(2m,y)\ge c_1\phi(y)-L^{-\mathsf B_*/25}\qquad(y\in I).
+\]
+This proves the claim for \(j=0\) even arbitrarily close to the endpoints.
+
+On \(I_j\) the potential loss is at most \(C L^{125}e^{-cb_j}\). Over a block the decay exponent is
+at most \((\mathsf B_j/1000)\log L\), since \(4\pi^2\,10^{-6}<1/1000\). The convolution costs at
+most \(L^{-\mathsf B_j/25}\). The old constant error propagates with a bounded factor by the killed
+semigroup bound in~\eqn{8} on this interval. Thus throughout the block we have
+\[
+ z(t,y)\ge L^{-11\mathsf B_j/1000}\phi_j(y)-C L^{-\mathsf B_j/30}-L^{-\mathsf B_j/25}.
+\]
+On \(I_{j+1}\) the old sine dominates the new one and is bounded below by a constant times \(b_j\).
+The strict margin \(11\mathsf B_j/1000<2\mathsf B_j/100\) absorbs both errors and proves the
+induction. Consequently \(z\ge L^{1-C_H'}\) on every fixed interior band throughout the late range.
+A shift \(C_H''\log L\) supplies the same remote input. The number of strips is fixed by \(H\) and
+can be enlarged so the last noise power exceeds \(C_H''+20\).
+
+\paragraph{Transfer to the bulk.} To transfer from that input at distance \(u_t\), divide by the
+tilted exponential of the shifted origin. On \([0,u_t]\) the heat solution from zero with right
+boundary \(\epsilon' u_t\) and zero left boundary is at most \(\epsilon' v\) and at time \(u_t^2\)
+at least \(c_3\epsilon' v\) through \(v\le u_t/2\), by scaling. The quadratic loss is at most
+\(C(\epsilon')^2\int_0^\infty\min(v,w)w^2e^{-cw}dw\) by the half-line Green function. Take
+\(\epsilon'\) small. The narrowed convolution bounds just specified absorb the errors in these
+units. This proves the quoted lower estimates without any assertion about the law on restarting.
+
+\subsection{From a mixed seed to a filled rear}\label{sub:18.3}
+
+Here a lower bound on the projection alone would be insufficient. At any laboratory unit segment
+choose as initial profile a small fixed multiple of the given vector field there, zero off it. On a
+fixed time interval of length one it has a deterministic linear subevolution with matrix
+\(B_\varepsilon=B-\varepsilon(B+b_0I)\) for a fixed \(0<\varepsilon<1/2\), by~\eqn{61} and
+smallness of the multiple. More precisely compare with the cooperative local reaction \(F(x,0)\le
+F(x,z)\) and take the multiple small enough that the linear evolution stays where \(F(x,0)\ge
+B_\varepsilon x\). In the interior of the laboratory box this comparison costs at most
+\(O(e^{-2L/5})\) and a Gaussian outer boundary error. Indeed after subtracting the free convolution
+use the bounded Lipschitz constant for the error in the first argument and the cooperative
+comparison with \(F(\cdot,0)\), extended by clamping. The positive part of a violation is dominated
+by scalar heat with bounded growth and that error. This argument works for arbitrary earlier times
+on the simultaneous convolution event, with the convolution's actual values included at initial and
+boundary points. Whenever a boundary truncation is used for the linear comparison one can work a
+distance \(L\) inside the box and add the heat exit bound \(C e^{-c_1L^2}\) for unit duration.
+
+All entries of \(e^{B_\varepsilon}\) are strictly positive. Consequently on an interior unit
+segment a lower bound for the integral of \(V_{\rm lab}\) over that segment one time unit earlier
+gives each component a fixed multiple of the bound, less the stated errors. This applies even to
+polynomially small bounds. A fixed lower bound then persists, reaching any fixed height below 1
+after a bounded delay. In fact \(a\mathbf{1}\) with \(a\) evolving by \(a_{xx}+d_0a(1-a)\) is a
+subsolution for the local comparison. Use the small compact cosine bump and its unit-time strict
+restoration on a larger Dirichlet interval as in the persistence argument in \sect{5}. The central
+height tends to 1 with interval length by first-eigenfunction testing, and the strict gain permits
+restoration despite the exponentially small convolution errors. Replanting on unit steps and
+allowing a final bounded duration gives uniform persistence.
+
+Following the swept centers of \subsect{18.2} yields, at observation times, a filled region from a
+fixed small positive fraction of \(t\) to \(\mathcal B(t)-P_--C\) and on the corresponding slightly
+shorter earlier cylinders. Indeed the early and displaced ranges overlap by order \(m\gg P_-\), the
+centers have speed between a positive constant and 2, and one waits a fixed delay after coverage.
+For the saturated step this extends back to \(-2L^4\) using the initial reservoir. On a cylinder
+where all coordinates exceed \(\delta'>0\), the maximum deficit satisfies the scalar comparison
+with killing \(d_0\delta'\) up to \(O(e^{-2L/5})\) after laboratory subtraction. At a minimizing
+coordinate of the subtracted field use cooperativity and \(F_i(a\mathbf{1},0)\ge d_0 a(1-a)\),
+clipping the minimum into \([0,1]\) at the cost of the same error. Equivalently compare all
+subtracted deficits with a common upper barrier and argue at first contact. Thus on a frame
+cylinder of duration \(v\), with ends \(y_1<y_2\), every deficit at final \(y\) is at most
+\[
+ C\big(e^{-\delta(y_2-y)}+e^{-\delta(y-y_1)}+e^{-\delta v}+e^{-2L/5}\big)
+\]
+by taking \(\delta^2+2\delta<d_0\delta'\) in the exponential barrier (reduce \(\delta'\) slightly
+to absorb subtraction). For \(M^w\) use \(v\) a small fixed fraction of \(t\) and the left end a
+distance comparable to \(t\) behind the truncation. For the full step the far-left tail beyond the
+box is negligible uniformly in probability and at deterministic times in mean. Indeed for the sum
+of the deficits the drift besides heat is at most a constant times that sum since
+\(F(\mathbf{1},z)=0\) for all \(z\). Its mean is bounded by \(Ce^{Ct}\) times the heat evolution of
+the initial deficit. Test against a smooth left cutoff with transition between \(-L^4/2\) and
+\(-L^4/3\) and discount by \(e^{-Ct}\). Stopping at a positive level and using the Gaussian
+initial-tail bound absorbs even \(e^{CHT}\). The same exhaustion at fixed \(n\) yields continuous
+mass paths.
+
+\subsection{Occupation and lower tails}\label{sub:18.4}
+
+For \(|a|\le R_0\), \(s_0\le t<\tau\), put \(X=e^{-ca}A\).
+Equations~\eqn{65},~\eqn{68},~\eqn{72},~\eqn{75} give
+\[
+ T\int h_a^\top R\le C(1+X)^2+CTL^{-400}(1+H_a).
+\]
+At \(a=R_0\) the right side is bounded by~\eqn{69}. Applying~\eqn{70} to \(H_{R_0}\) up to
+\(\tau\), starting on \(\{s_0<\tau\}\) and using its terminal bound 1 gives
+\(\mathbb E\int_{s_0}^{HT}\mathbf{1}_{t<\tau}\,n\int_{L+R_0}^\infty V\,dy\,dt\le C\).
+Test the \(z\) equation with \((y-L/2)_+^2\) cut to zero over \([L+R_0,L+R_0+1]\). On the main part
+its second derivative is 2. The stopped terminal pairing costs \(O(L^2 e^{cR_0}T)\) by the test
+weight. The integrated cutoff error has the same bound by the preceding tail estimate and
+\(e^{cL}/n=O(T)\), and the nonlinear term is negligible by~\eqn{72}. The lower half uses the left
+trace estimate of \subsect{18.1} up to \(L/6\) and \(H_{R_0}\) thereafter. This proves the
+time-integrated bound in~\eqn{25} for \(z\). Consequently
+\[
+ \sup_{|a|\le R_0}\mathbb E\int_{s_0}^{HT}\mathbf{1}_{t<\tau}
+      |H_a-\kappa_L e^{-ca} A|\,dt/T
+       \le C(b L^{-1+2\eta}+T^{-1})\le C L^{-3/4}.
+\]
+Here one uses the \(O(b)\) weight error in~\eqn{69} and the integrated tail on the right. Both
+occupation estimates also hold with any fixed \(M>0\) in place of \(R_0\) and stop \(\tau_M\) for
+sufficiently large \(n\).
+
+\paragraph{The two powers of the test.} Write \(\mathfrak B_a^\theta\) for the scaled drift of
+\(F_a^\theta\) in~\eqn{70}. For \(\theta=1/2\) we have
+\[
+ \mathfrak B_a^{1/2}\le C(1+X)^2 F_a^{1/2}+CL^{-300}
+  -c_1 T F_a^{1/2}J_a^{\rm tip}([b,L^4]).
+\]
+Indeed the tip comparison follows from~\eqn{62}, and the other two regions are handled as
+in~\eqn{73}, using \(H_a F_a^\theta=O_\theta(1)\). The first term is bounded by \(C\exp(-\kappa_L
+e^{-c(a+j_0)}A/2)\) for a fixed large \(j_0\). Integrating bounds the expected integral of the
+absolute negative term in scaled time. At \(\theta=1\) this gives the decomposition into a bounded
+main drift
+\(T F_a^1(-d_L l_L^\top U(a)+\int h_a^\top R)\) and an error of vanishing expected total variation,
+by factoring out the uniform \(o(1)\) in~\eqn{62}. Thus no convergence rate in~\eqn{62} is needed.
+
+The lower tail estimate uses the exact coefficient in~\eqn{69}. For \(-R_0\le a\le0\) apply the
+last drift upper bound to \(\mathbb E[\mathbf{1}_{t<\tau} F_a^{1/2}(t)]\), dropping the negative
+term and the stopped terminal values.
+
+Write \(\mathcal C\) for the event in~\eqn{66}. Survival to \(s_0\) alone does not impose
+\(\mathcal C\). On \(\{s_0<\tau\}\cap\mathcal C\) the seed estimate and~\eqn{74} bound \(A(s_0)\)
+below by a positive constant. Split the expectation only at \(s_0\). By~\eqn{69} and \(0\le
+F_a^{1/2}\le1\),
+\[
+ \Phi_a(s_0):=\mathbb E[\one_{\{s_0<\tau\}}F_a^{1/2}(s_0)]
+ \le \exp(-c_2e^{-ca})+\mathbb P(\mathcal C^c).
+\]
+Since \(e^{-a/2}\le L^{1/80}\) on this shift range, the weighted last term is smaller than every
+inverse power of \(L\). It can be absorbed in the \(O(L^{-3/4})\) error before applying Gronwall.
+All subsequent martingale estimates use the original filtration and the survival indicator alone.
+
+In the integral replace the exponential at \(a+j_0\) by the corresponding test, with integrated
+cost \(O(L^{-3/4})\), or use 1 above shift zero. Gronwall on the supremum weighted by \(e^{-a/2}\)
+gives the bound \(Ce^{a/2}\). Stopping also at a fixed positive test height costs at most a
+constant times this bound, since the upper integrand is nonnegative. When \(A\le e^{-x}\), it is
+\(\le2e^{-x}\) throughout the preceding \(TL^{-1/4}\) window by~\eqn{74}. For windows overlapping
+the initial interval, apply the seed bound through \(s_0+TL^{-1/4}\) on \(\mathcal C\) and add
+\(\mathbb P(\mathcal C^c)\) to the exceptional probability. Markov's inequality for the integrated
+discrepancy at \(a=-x\) therefore gives
+\[
+ \mathbb P(A_{\min}\le e^{-x},\tau>HT)\le C e^{-x/2}+C L^{-1/2}
+ \quad(0\le x\le R_0).
+\]
+The upper tail of \(\log M_A\) uses~\eqn{69},~\eqn{73}. In particular \(A\) is compactly contained
+in \((0,\infty)\) from \(i_0\) with arbitrarily high probability. On \(\mathcal E\) all fixed
+powers of \(P_-+\log M_A\) are uniformly integrable in the limiting sense of~\eqn{31}, by the
+\(O_H(\log L)\) truncation and the preceding bounds, including the probability of \(\tau\le HT\).
+
+\paragraph{Short drawdowns.} Finally \(A(T\cdot)\) has vanishing short-interval drawdowns from
+\(20m/T\) onward, in the iterated limit \(n\to\infty\) then interval length \(\delta\downarrow0\).
+On compact containment reduce a drop to crossing one of finitely many pairs \(u>v\) with fixed gap.
+On each covering interval of length \(2\delta\) stop at the first \(A\ge u\). At that hit
+\(F_a^{1/2}\le e^{-q_Lu}\) by~\eqn{69}, \(q_L=\kappa_L e^{-ca}/2\to q\). A subsequent fall to \(v\)
+forces a value at least \(e^{-q_Lv}/2\) by the preceding-window argument, outside probability
+\(o(1)\) for fixed \(q\). Up to an amplitude cap the positive drift bound is \(C(1+q)^2
+F_a^{1/2}+CL^{-300}\). An integrating factor and optional sampling bound the crossing probability
+by \(2e^{2C(1+q)^2\delta+q_Lv}(e^{-q_Lu}+O(L^{-300}))+o(1)\). Choose \(q=\delta^{-1/3}\) fixed as
+\(n\) increases and sum over \(O(1/\delta)\) intervals, as in~\eqn{32}. Remove the cap. All
+conditional arguments above use only stopping of the given martingales.
+
+\section{Transmission and rigidity}\label{sec:19}
+
+Let \(Z_D\) denote the solution of the \emph{deterministic linear} Dirichlet problem
+\(Z_t=Z_{yy}+k^2Z\) on \(I\) with the actual initial values at \(i_0\) and actual boundary traces
+of \(z\). Let \(A_D\) be its first coefficient. By~\eqn{72}, the \(L^{125}\) bound and the
+convolution estimates,
+\(\|Z_D-z\|_\infty+|A_D-A|\le L^{-250}\) before \(\tau_*\). Indeed the forcing costs at most \(CT
+L^{-400+125}\), the boundary and initial errors \(O(L^{-499})\). Put
+\[
+ d\nu_-(t)=2\pi^2 z(t,b)dt/\ell_I^3,\qquad
+ d\nu_+(t)=2\pi^2 z(t,L-b)dt/\ell_I^3.
+\]
+The two measures are positive. Integration by parts, using both inward derivatives of \(\phi\)
+equal to one, gives
+\[
+ A_D(t)=e^{-\lambda_I(t-i_0)}A(i_0)+
+ \int_{i_0}^t e^{-\lambda_I(t-v)}(d\nu_-+d\nu_+)(v).
+\]
+On compact containment this bounds the weighted input budget. The total input through \(40m\) is
+\(o_{\mathbb P}(1)\) by \subsect{18.2}. On any interval of length \(m\) from time \(b_*L^2/8\) the
+left input is \(O(bm/T)=o(1)\) by~\eqn{75}. We can decrease \(b_*\) by fixed factors throughout.
+
+Use for \(0<\alpha<1\) and \(v>0\)
+\begin{equation}\label{eq:76}
+ \begin{aligned}
+ K_\alpha(v)&=\sum_{j\ge1}(-1)^{j+1}j
+       \frac{\sin(j\pi\alpha)}{\sin(\pi\alpha)}
+           e^{-(j^2-1)\pi^2 v},\qquad J_\alpha=K_{1-\alpha},\\
+ K_0(v)&=\sum_{j\ge1}(-1)^{j+1}j^2 e^{-(j^2-1)\pi^2v},\qquad
+ J_0(v)=\sum_{j\ge1} j^2 e^{-(j^2-1)\pi^2v}.
+ \end{aligned}
+\end{equation}
+Set \(K_\alpha(0)=0\) for \(0\le\alpha<1\). These are normalized Dirichlet Poisson kernels and
+endpoint derivatives. They are positive for positive time by the positive heat kernel and the
+inward derivative (for \(K_0\), split the kernel into two positive-time factors). All \(K_\alpha\)
+for \(\alpha\) in a compact subset of \([0,1)\) are uniformly bounded with bounded time derivatives
+and uniformly continuous in \(\alpha\) across all times. At small times this follows from the
+reflected Gaussian series at positive distance from the input, differentiating once more to divide
+by the sine near zero. Away from zero it follows by the displayed series. All tend to 1 at
+infinity.
+
+Define \(C_\alpha(t)\) by the formula for \(A_D(t)\) with \(d\nu_+(v)\) replaced by
+\(K_\alpha((t-v)/\ell_I^2)d\nu_+(v)\). Set
+\(D_\alpha(t)=C_\alpha(t)+A_{\rm in}(J_\alpha(t/L^2)-1)\).
+On the observation interval they stay bounded above and away from zero with arbitrarily high
+probability. Through \(40m\), \(C_\alpha=A_{\rm in}+o_{\mathbb P}(1)\), and subsequently keeping
+input older than \(m\) gives the lower bound \(A(t-m)-o(1)\). The upper bound follows from the
+budget. The time variation of both on gaps \(o(L^2)\) is uniformly \(o_{\mathbb P}(1)\) by the
+bounded kernel derivative, \(K_\alpha(0)=0\), and the small recent left input. Beyond \(20m\) their
+differences from \(A\) in absolute value are bounded by \(C_\alpha'\) times
+\(A_D(t)-e^{-\lambda_I m}A_D(t-m)\) plus \(o_{\mathbb P}(1)\), where \(C_\alpha'\) is a constant.
+This gives convergence to zero in scaled time measure by integration and \(\lambda_I m=o(1)\).
+
+For \(y_n/L\to\alpha\in(0,1)\) and bounded shifts \(v\), uniformly in time and those shifts,
+\[
+ \frac{z(t,y_n+v)}{\phi(y_n+v)}=D_\alpha(t)+o_{\mathbb P}(1).
+\]
+For \(b\ll Y\ll L\), \(z(t,Y)/Y=D_0(t)+o_{\mathbb P}(1)\), and on compact containment
+\begin{equation}\label{eq:77}
+ |z(t,y)-D_0(t)y|\le C+o_{\mathbb P}(1)(1+y),\qquad 0\le y\le Y.
+\end{equation}
+Here is the scalar kernel argument of~\eqn{37}--\eqn{38},~\eqn{55}. In the sine representation of
+\(Z_D/\phi\) the right multiplier is \(K_{(y-b)/\ell_I}\) and the left its reflection. Initial mass
+past \(\sqrt L\) at \(i_0\) is negligible, so linearizing the starting sine gives \(J_\alpha\)
+after division by the first mode, with domination by \(j^2e^{-c_{b_*}(j^2-1)}\). Changing
+\(\ell_I\) to \(L\) and \(t-i_0\) to \(t\) in this multiplier, and removing the damping on the
+initial correction, costs \(o(1)\) by exponential decay of \(J_\alpha-1\) at infinity. For \(Y\)
+near the left in relative coordinates, recent left input up to age \(b_*L^2/8\) contributes
+\(O(b)\) \emph{before} division by \(\phi(Y)\), by the hitting probability and~\eqn{75}. Older left
+input up to age \(m\) has bounded multiplier and negligible mass. All older multipliers tend
+uniformly to 1. This proves the ratio estimates. For~\eqn{77} use the last \(LY\) time units on
+\([0,Y]\). The right boundary stays \(Y(D_0(t)+o_{\mathbb P}(1))\), the left is bounded. The
+stationary sine interpolation costs \(O(1)+O((kY)^2y)\) in error. The initial trace costs \(O(y
+e^{-c_1 L/Y})\) by the sine estimate and~\eqn{75}. The forcing is bounded by \(C(1+y)^2e^{-cy}\)
+and its integrated effect by a constant since the Dirichlet Green kernel of \(-\partial_{yy}-k^2\)
+there is at most \(C\min(y,v)\). The convolution errors vanish.
+
+\subsection{Separation of the remaining type modes}\label{sub:19.1}
+
+Set \(\mathcal P=rl^\top\). For the vector tilt \(Z_u=e^{cy}U\), its complementary projection
+\(Z_\perp=(I-\mathcal P)Z_u\) has linear operator \(\partial_{yy}+B-I+k^2 I\) on the stable
+subspace. After subtraction of the corresponding projected free vector convolution the additional
+source has size bounded by a constant times that convolution. The stable semigroup norm is at most
+\(C e^{-\omega t}\). On any fixed interior fractional band, uniformly at observation times on
+\(\mathcal E\), \(|Z_\perp|=O(L^{-400})\). Use a slightly wider interior band and a preceding
+interval of length a fixed small multiple of \(L^2\). The source from \(R\) is at most \(C
+e^{-cy}L^{250}\) there. The polynomial initial bound is killed exponentially in \(L^2\) and the
+polynomial boundary bound is killed exponentially in the distance, by integrating the heat hitting
+density against \(e^{-\omega t}\). On \([0,L/12]\) the same reasoning gives \(|Z_\perp|\le C\)
+through \(L/13\) on compact containment, since~\eqn{75} bounds the loss by \(C(1+y)^2 e^{-cy}\) and
+the left trace is bounded. The time lookback can be reduced to keep \(b_e\) bounded. Thus
+fractional observations see \(r D_\alpha\) after division by the sine, and observations at
+diverging sublinear distances see \(r D_0\) after division by the distance. This conclusion is
+uniform even during large rises.
+
+\subsection{Entire limits}\label{sub:19.2}
+
+Translate the fields by arbitrary observation times on paths satisfying compact containment and
+vanishing errors. Use slightly enlarged time ranges. Interior compactness follows by subtracting
+the vanishing laboratory convolution and using bounded drift and heat regularity. Local uniform
+limits pass through \(\mathcal{K}\) by truncating the probability tails. Along any subsequence on
+which \(D_0\) tends to \(v>0\),~\eqn{77}, \subsect{19.1} and the slow variation on bounded time
+intervals give a bounded entire solution \(Q\) of
+\[
+ Q_s=Q_{yy}+2Q_y+F(Q,\mathcal{K}Q),\qquad
+ e^y Q(s,y)=r v y+O(1)\quad(y\ge0),
+\]
+uniformly in \(s\). The bound is uniform on the entire time axis because the constants before
+extraction were uniform. The positive tail supplies a fixed positive segment at a fixed frame
+coordinate for all \(s\). In laboratory coordinates that segment sweeps each point far to the left
+sufficiently long before its observation. The deterministic logistic persistence argument of
+\subsect{18.3} therefore gives \(Q(s,y)\to\mathbf{1}\) uniformly in \(s\) at \(-\infty\).
+Positivity on compact sets is uniform by heat comparison from the positive segment one unit
+earlier, since each component has drift besides heat bounded below by \(-C Q_i\) by cooperativity.
+
+Any two such solutions of slopes \(v_1\le v_2\) are ordered. Otherwise the largest ratio of
+corresponding coordinates, over space and time, has supremum \(\Lambda>1\). It can only be
+approached in a bounded spatial interval by the two tail limits. Translate in time and extract
+limits so there is equality in one coordinate of \(Q_1\le\Lambda Q_2\). At contact,
+\(\mathcal{K}Q_1/\Lambda\le\mathcal{K}Q_2\), hence
+\[
+ F_i(Q_1,\mathcal{K}Q_1)<\Lambda F_i(Q_1/\Lambda,\mathcal{K}Q_1/\Lambda)
+ \le\Lambda F_i(Q_2,\mathcal{K}Q_2).
+\]
+This contradicts the equation at the space-time maximum of the difference. The solutions are
+classical by bounded-drift heat regularity followed by Hölder regularity of the reaction
+(probability convolution preserves the global interior moduli). For equal slopes we have
+uniqueness. Time translation therefore gives stationarity. For unequal slopes the order is strict
+in each coordinate by scalar strong comparison for the difference, using the strict order at the
+right tail.
+
+There exists at least one such limit by compact containment, positive probability of the common
+good estimates and subsequence extraction. Translation now gives all slopes. Denote the stationary
+waves by \(W_v^{\rm phys}(y)=W_1^{\rm phys}(y-\log v)\), strictly decreasing in every component.
+The compactness argument gives locally uniformly in space, uniformly at all observation times,
+\(U(t,\cdot)=W_{D_0(t)}^{\rm phys}+o_{\mathbb P}(1)\). The estimates for the rear imply exponential
+deficit decay for the wave as well, or apply \subsect{18.3} on the left half-line to the stationary
+solution. If \(G_v(y)=e^y l^\top W_v^{\rm phys}(y)\), then
+\(G_v''=e^y l^\top R(W_v^{\rm phys},\mathcal{K}W_v^{\rm phys})\).
+Its right side is \(O((1+y)^2e^{-y})\) at the right. Integration and translation determine a unique
+\(a_{\rm p}>0\) with
+\begin{equation}\label{eq:78}
+ G_v(y)=v(y-\log(v/a_{\rm p}))+o(1),\qquad
+ \beta=2\pi^2[\gamma_{\rm E}+\log(\kappa a_{\rm p})].
+\end{equation}
+The derivative error also decays exponentially times a polynomial. No nonlocal wave existence
+theorem or convergence rate is assumed.
+
+\section{Conditional increments}\label{sec:20}
+
+Fix \(a\in\mathbb R\). Write \(F_a^1\) for the exponential of minus the whole pairing, and put
+\[
+ q=\kappa e^{-a}v,\quad f_a(v)=e^{-q},\quad
+ g_a(v)=2\pi^2 q(\log q-\log(\kappa a_{\rm p}))e^{-q},\quad g_a(0)=0.
+\]
+We verify the inputs to the scalar Fourier argument of~\eqn{41}--\eqn{47}. In scaled time up to
+\(\tau\) from \(s_0\), the drift in~\eqn{70} at \(\theta=1\) differs from \(g_a(A)\) by vanishing
+expected integrated absolute error. Indeed \subsect{18.4} treats the variance contribution. The
+main term is bounded. Discard \([s_0,20m]\) at vanishing cost. By
+Sections~\ref{sec:18}--\ref{sec:19} in time measure one can replace \(F_a^1\) by \(f_a(A)\), \(U\)
+by \(W_A^{\rm phys}\) on compact sets, and \(\mathcal{K}U\) by the corresponding convolution. For
+the convolution first discard the probability tails uniformly. On \([a,b]\) the scaled nonlinear
+integrand is bounded on compact containment by \(C_a(1+y-a)^3e^{-c(y-a)}\) by~\eqn{75}, and past
+\(b\) use~\eqn{72} times \(T H_a e^{-H_a}\), with the remote tail estimated separately.
+Formula~\eqn{68} then gives the limiting drift at amplitude \(v\) as
+\[
+ 2a_{\rm d} f_a(v)e^{-a}
+   \left[\int_a^\infty(y-a)G_v''(y)\,dy-G_v(a)\right].
+\]
+Integration by parts using~\eqn{78} makes the bracket \(v(\log(v/a_{\rm p})-a)\). Thus the answer
+is \(g_a(v)\) since \(2a_{\rm d}/\kappa=2\pi^2\). The bound on the main drift removes localization
+in expectation. This step accounts for the physical wave and the dual wave separately.
+
+Let \(P_s\) denote the stopped \(F_a^1(Ts)\), zero on paths stopped by \(s_0\), and
+\(Q_s=f_a(A(Ts))\). Then
+\begin{equation}\label{eq:79}
+ \sup_{s_0/T\le s\le H-2}\mathbb E |P_s-Q_s|\longrightarrow0.
+\end{equation}
+For completeness, adjacent windows of length \(\delta_L=L^{-1/4}\) about a deterministic \(s\) have
+mean \(L^1\) error tending to zero by \subsect{18.4},~\eqn{73} and \(\kappa_L e^{-ca}\to\kappa
+e^{-a}\). Take deterministic points \(u,v\) in those windows with small error. By~\eqn{74},
+\(Q_v-o(1)\le Q_s\le Q_u+o(1)\) and \(Q_v\le Q_u+o(1)\) off stopped paths. The square identity for
+increments of the bounded stopped test gives
+\[
+ \mathbb E(P_j-P_i)^2\le\mathbb E(P_j^2-P_i^2)+C(j-i)+o(1),\quad i\le j,
+\]
+by conditioning the linear cross term and the drift estimates. Sum over \([u,s],[s,v]\). The
+expected difference of endpoint squares is bounded above by \(o(1)\), giving~\eqn{79} there. At
+\(s_0\) the estimate follows by the expected-loss bound for \(F_a^2\) from \(i_0\),~\eqn{69} and
+initial constancy of \(A\). The same split with endpoints \(s_0/T,s_0/T+\delta_L\) settles the
+missing left interval. This proves~\eqn{79} only at deterministic times. In particular for any
+deterministic scaled gap tending to zero in a compact positive time interval,
+\begin{equation}\label{eq:80}
+ \mathbb E(P_v-P_u)^2=o(1),\qquad
+ \mathbb E([P]_v-[P]_u)=o(1).
+\end{equation}
+For the first conclusion use~\eqn{79}, the conditional increment law proved immediately below and
+compact containment. For the second use the square Itô identity and the bounded main drift plus the
+small integrated error.
+
+Indeed for any past-measurable \(|Y|\le1\) at \(Ts\), writing \(A^n_s=A(Ts)\),~\eqn{79} gives
+uniformly for deterministic \(s_0/T\le s\le t\le H-2\)
+\[
+ \mathbb E Y\left[f_a(A_t^n)-f_a(A_s^n)
+                   -\int_s^t g_a(A_v^n)\,dv\right]=o(1).
+\]
+For clarity, the Fourier inversion here is in the \emph{shift} \(a\). Multiply by
+\(-\partial_a(\chi_M(a)e^{i\xi a})\) and integrate with a smooth cutoff equal to one on \([-M,M]\)
+and supported on \([-2M,2M]\). First take \(n\) large at fixed \(M\), then let \(M\) increase after
+integration by parts. The derivatives are translates of integrable functions, so tightness of
+\(\log A\) controls the tail uniformly (assign zero to the logarithm at zero on negligible paths).
+With \(\zeta=i\xi\), the first multiplier is \(\kappa^\zeta v^\zeta\Gamma(1-\zeta)\), nonzero for
+\(v>0\). The ratio of the second multiplier to the first is
+\[
+ \frac{2\pi^2}{\Gamma(1-\zeta)}
+ \int_0^\infty q^{-\zeta} e^{-q}[(q-1)(\log q-\log(\kappa a_{\rm p}))-1]dq
+ =2\pi^2\zeta[\log(\kappa a_{\rm p})-\Psi(1-\zeta)]
+ =i\xi\beta+\psi_0(\xi).
+\]
+Here \(\Psi\) is the digamma function. Differentiate the gamma recurrence, then expand
+\(e^x/(e^x-1)^2=\sum_{j\ge1}j e^{-jx}\) and use the digamma series, as in~\eqn{46}. Compensation is
+over all jumps. In particular the variance per unit time is \(2\pi^4/3\).
+
+\paragraph{From the symbol to the increment law.} Gronwall applied to \(\mathbb E Y e^{i\xi\log
+A^n_t}\), with the starting phase then absorbed into \(Y\), gives factorization of increments
+against every bounded past test up to \(o(1)\). Iterating gives the finite-dimensional increments
+of \(\mathcal L_\psi=\mathcal L_0+\beta s\) even for deterministic triangular arrays with
+converging gaps. This argument did not use~\eqn{80}. Replace times before \(s_0\) but after the
+allowed anchor by \(s_0\) using \subsect{18.2}. At deterministic times the recent input of length
+\(m\) is \(o_{\mathbb P}(1)\) by the result for gaps tending to zero and the exact formula for
+\(A_D\). Thus \(C_\alpha-A=o_{\mathbb P}(1)\) uniformly in the one-time sense. Uniformly as paths,
+\begin{equation}\label{eq:81}
+ \log D_\alpha(t)=\log C_\alpha(t)+\log J_\alpha(t/L^2)+o_{\mathbb P}(1),
+\end{equation}
+since the correction matters only on the early interval where \(C_\alpha\) is asymptotically
+\(A_{\rm in}\). Logarithms of these amplitudes may use a floor \(L^{-1}\) throughout.
+
+\section{Positions, means and the initial interval}\label{sec:21}
+
+For fixed thresholds write \(p_w\) for the corresponding inverse of \(w^\top W^{\rm phys}_1\) or
+its right integral. For the mass let \(p_w\) be the integral of that profile minus the unit step.
+Throughout the observation range we have
+\begin{equation}\label{eq:82}
+ P(t)=2ct-d+p_w+\log D_\alpha(t)+o_{\mathbb P}(1).
+\end{equation}
+For subpower thresholds write \(q_n=a_n e^{-a_n}\) with \(a_n\to\infty\), \(a_n=o(L)\), and use
+\(p_w=a_n+\log(w^\top r)\). For a fractional threshold choose \(y_n\) on the decreasing interior
+branch of \(e^{-cy_n}\phi(y_n)=q_n\) and put \(p_w=y_n+\log(w^\top r)\). The root exists with
+\(y_n/L\to\alpha\) by bracketing and the log derivative \(-c+O(1/L)\).
+
+We give the tail and integrability details for~\eqn{82}.
+
+\paragraph{Remote tails.} Outside the laboratory box the free first moment bound and local
+space-time Hölder moments exclude even detached small peaks. Indeed on any unit box from time 1 the
+expected supremum is at most \(C e^{CHT-\delta x}\) on the right, for some \(\delta>0\). Use the
+\(1/8\) Hölder seminorm with bounded high moments by restarting half a unit before the box. A box
+maximum \(m'\) retains half its value on area at least \(c(m'/(1+D'))^{16}\) with seminorm \(D'\).
+Apply Hölder to the expected integral as in \sect{9}. Summing boxes beyond \(L^4/3\) costs less
+than every power even after division by \(e^{-O(L)}\). This also gives polynomial second-moment
+bounds for the tail positions and masses, so a bad event of probability \(O(L^{-50})\) costs
+\(o(1)\) in mean after clipping at \(L^4\), with negligible tails.
+
+\paragraph{The far side of the strip.} On \(\mathcal E\) the tail \(y\ge L-b\) has supremum and
+integral \(O(n^{-1} L^{6\mathsf B_*})\) after excluding another superpolynomial event. In detail
+the minimum weight of \(H_{R_*}\) gives \(\int_{L-3b}^\infty V\le n^{-1}L^{4\mathsf B_*}\). The
+free laboratory convolution restricted to this moving tail from \(i_0\) before \(\tau_*\) has
+bracket at most \(C n^{-1}e^{-5L}+C n^{-2}L^{4\mathsf B_*}\log(e^{10L}HT)\) by splitting the last
+\(e^{-10L}\) interval. Use the grid estimate of \subsect{18.1} with threshold \(n^{-1}L^{5\mathsf
+B_*}\) and then unit-cylinder smoothing inside the restriction. This proves the claim of~\eqn{56}
+here. From \(L/11\) to \(L-b\) use \(z\le L^{125}\).
+
+\paragraph{Inversion.} For the bulk, \subsect{19.2} and strict monotonicity, the right tails
+from~\eqn{75}, and the rear bound of \subsect{18.3} give~\eqn{82} by integrating or bracketing. For
+the subpower case choose \(Y\) in~\eqn{77} much larger than \(a_n+b\). Then the field at \(a_n+v\)
+divided by the threshold is \((w^\top r)e^{-v}D_0(t)+o_{\mathbb P}(1)\) for bounded \(v\), by
+\subsect{19.1}. For a fractional depth the same formula holds at \(y_n+v\) with \(D_\alpha\). On a
+slightly smaller fixed fractional band the integral bound \(\int z\le C L^2 M_A\) and interior
+smoothing over a small fixed multiple of \(L^2\) give \(z\le C L M_A\). Farther right use the
+polynomial tilt and the just-proved tail. These bounds give integrable exponential domination for
+positive \(v\) on compact containment, for the subpower case by~\eqn{75} with an extra \(1+v\).
+Thus the normalized right integrals have the same leading term and later extraneous crossings are
+excluded. Raw last crossings need no continuity in time.
+
+\paragraph{Uniform integrability.} For uniform integrability of \(P-(2ct-d)-p_w\) at deterministic
+times, the same envelopes bound the positive part on \(\mathcal E\) by \(C(1+\log M_A)\).
+For fixed inverses and mass the negative part is at most \(C(1+P_-)\) by \subsect{18.3}. For a
+subpower inverse use the extended lower bound of \subsect{18.2} one laboratory unit earlier on a
+segment, then the positive matrix comparison in \subsect{18.3}. The segment's frame displacement is
+bounded, and \(a_ne^{-a_n}\gg e^{-2L/5}\). Use the early origin before \(20m\) and the displaced
+one subsequently, allowing the unit lookback in the overlap. This bounds the negative part by
+\(C+P_-\). For a fractional observation the tilted lower estimate on its band is \(c L\) through
+\(20m\) by the seed, then \(c e^{-x}L\) if \(A_{\min}\ge e^{-x}\), \(0\le x\le R_0\), by~\eqn{74},
+or \(L^{1-C'_H}\) by the narrower strips. To pass the coarse bound to a component when \(C'_H\) is
+large one must strengthen the error estimate of \subsect{19.1}. Use the convolution with fixed
+\(j\) so large that \(2^j \mathsf B_*/20>C'_H+20\). The fixed interior band stays below its cutoff,
+the other errors are exponentially small, and the stable convolution loss is \(O(L^{-C'_H-10})\).
+Evaluate at \(y_n-2x-C\) or \(y_n-C_H'''\log L\), using also the next unit interval for inverse
+mass. The tail integrations of \subsect{18.4} apply. This proves uniform integrability in every
+case.
+
+It follows from Sections~\ref{sec:19}--\ref{sec:20} and~\eqn{82} that the increments after
+subtraction of \(2cTs\) and the log ratio in~\eqn{64} converge at deterministic triangular arrays
+to the increments of \(\mathcal L_\psi\). Uniform integrability gives~\eqn{64} uniformly by
+compactness of \([0,S]\). After subtracting the common linear motion, interpolation
+changes~\eqn{82} by \(o_{\mathbb P}(1)\) by the \(o(L^2)\) modulus, and changes the deterministic
+correction by \(o(1)\). Consequently the centered displacements agree uniformly up to \(o_{\mathbb
+P}(1)\) with
+\begin{equation}\label{eq:83}
+ \Delta\log C_\alpha-\beta s.
+\end{equation}
+For equal depths this is the same path.
+
+\subsection{Mass at time zero}\label{sub:21.1}
+
+For \(0\le t\le t_e\) the centered masses vanish uniformly in probability by~\eqn{66}, integration
+over the box, and the right exponential supermartingale and step deficit bounds. For \(t_e\le t\le
+L^2\) use the early affine calculation of~\eqn{53} for the projection. We spell out why this is
+valid for the present loss. With \(a=b_e(t)\), the deterministic slope at origin \(a\) is
+\(\omega_n(t)=A_{\rm in} e^{-ca}J_0(t/L^2)\), bounded above and below by positive constants and
+slowly varying on bounded time intervals since \(J_0(v)\asymp v^{-3/2}\) and \(|J_0'(v)|\le C
+v^{-5/2}\) for \(0<v\le2\).
+
+Freeze \([a,L-b]\) from \(i_0\) to \(t\) and divide by \(e^{ca}\). At fixed distance \(y>0\) the
+left trace costs \(O(1)\), the right trace \(o_{\mathbb P}(1)y\) by the Poisson bound \(Cy/L^3\)
+and the early input budget. On the recent half of the time,~\eqn{65},~\eqn{75} give normalized
+killing bounded by \(C(1+v)^2e^{-cv}\) at distance \(v\) through \(L/12\), and the remaining part
+is exponentially small by the polynomial tilt. Its cost is bounded independently of \(y\) by the
+half-line Green function. On the older half the first moment about \(a\) of the unnormalized
+killing is at most \(C L^3(1+s)^{-3/2}(1+\log L)\) by~\eqn{75} relative to \(b_e(s)\) and \(z\le
+e^{cy}\) on its left. Reflection therefore gives normalized cost \(O(y(1+\log L)/\sqrt{i_0})\). For
+the initial term the free tilted majorant discards distances above \(i_0^{3/4}\) at superpolynomial
+cost. Replacing \(\phi\) by the distance to \(a\) in its first moment costs \(O_{\mathbb
+P}(b/\sqrt{i_0})+o_{\mathbb P}(1)\) after normalization, by \subsect{18.1} and sine Taylor error.
+In the series the relative error of linearizing both sines is \(O((y^2+i_0^{3/2})/(t-i_0))\) by the
+ratio of fourth and second Gaussian sums. Replacing \((t-i_0)/(L-b-a)^2\) by \(t/L^2\) changes
+\(J_0\) by a relative \(o(1)\). This proves the affine estimate with slope \(\omega_n(t)\) in this
+shifted frame.
+
+Every entire limit in this frame has the required \emph{vector} tail as well. In the limiting
+tilted equation the complementary component has at most linear growth on the right and is bounded
+on the left by the projected estimate and positivity. Its source \(e^y(I-\mathcal P)R\) is bounded
+on the line. Evolve from time \(-M\) using the full-line stable semigroup. At fixed \(y\) the
+initial cost is \(O(e^{-2\omega M}(1+|y|+\sqrt M))\), and the source cost is uniformly bounded in
+\(y,M\). Sending \(M\to\infty\) gives the \(O(1)\) complementary bound. Hence \subsect{19.2}
+identifies the locally uniform approximation by \(W^{\rm phys}_{\omega_n(t)}\) at \(\mathcal
+B(t)\). Use \([t_e/2,2L^2]\) for extraction at endpoints. The rear estimate applies over a small
+fraction of \(t\) since \(b_e\) is nonincreasing, and the right envelopes and integrability above
+apply relative to \(\mathcal B(t)\). Thus subtracting the deterministic wave mass leaves
+\(o_{\mathbb P}(1)\) uniformly and \(o(1)\) in mean uniformly at deterministic times. For the
+far-right envelope starting at \(t_e\), the proof of the tail after \(L-b\) only needs a unit
+lookback after \(i_0\).
+
+This proves \(\sup_{t\le L^2}|P(t)-\mathbb E P(t)|\to0\) in probability for masses. Inserting a
+constant initial piece of length at most \(L^2/T\) and shifting the later paths by this vanishing
+time preserves their \(M_1\) limit by the endpoint bounds in \sect{22}. The assertion for all
+anchors follows.
+
+\section{The sharp scalar and vector boundaries}\label{sec:22}
+
+For \(s>\pi^2\) the Dirichlet hitting transform and the Euler product for \(\sinh\) give
+\[
+ \begin{gathered}
+ \int_0^\infty e^{-sv}K_\alpha(v)\,dv
+ =\frac{\sinh(\alpha\sqrt{s-\pi^2})}
+ {2\pi\sin(\pi\alpha)\sinh\sqrt{s-\pi^2}}
+ =\frac1s\prod_{j\ge1}
+ \frac{1+s/\mu_j}{1+s/\lambda_j},\\
+ \mu_j=\pi^2(j^2/\alpha^2-1),\qquad \lambda_j=\pi^2((j+1)^2-1).
+ \end{gathered}
+\]
+For \(\alpha=0\) take the limit, with \(\mu_j=\infty\). The prefactor follows by the residue of the
+first sine at \(s=0\). Equivalently solve the two-endpoint linear ODE before dividing by the first
+sine coefficient. If \(\alpha\le1/2\) then \(\mu_j\ge\lambda_j\) for every \(j\). Each quotient is
+the transform of a mixture of zero with probability \(\lambda_j/\mu_j\) and an exponential of rate
+\(\lambda_j\) otherwise. Independent summation converges by summable means. Thus \(K_\alpha\) is a
+distribution function, including the canceled first factor at equality. For \(\alpha>1/2\),
+\begin{equation}\label{eq:84}
+ K_\alpha(v)=1-4\cos(\pi\alpha)e^{-3\pi^2 v}
+                       +O_\alpha(e^{-8\pi^2 v})
+\end{equation}
+overshoots 1. The same expansion, also at zero, distinguishes every pair of depths.
+
+In the monotone range, on intervals of length at most \(m\) positivity gives \(C_\alpha(t)\ge
+e^{-\lambda_I(t-s)}C_\alpha(s)\). For longer gaps use \(C_\alpha(t)\ge A(t-m)-o(1)\),
+\(C_\alpha(s)\le A(s)+o(1)\) and \subsect{18.4}, using early constancy across the startup.
+Thus~\eqn{83} has vanishing short drawdowns in the iterated probability limit. The real
+completed-graph modulus, the distance of a middle value to the interval between the other two, is
+bounded by the largest drawdown there. The endpoint oscillations are bounded by the absolute
+endpoint increments plus twice the drawdown. The finite-dimensional law and stochastic continuity
+now give tightness and convergence in scalar \(M_1\) by the completed-graph criterion (\sect{8}, or
+\cite[Chapter~12]{Whitt}). Finite lists converge in the product topology by tightness and common
+finite-dimensional limits. For equal depths~\eqn{83} gives strong vector convergence by using the
+same parametric time component for the diagonal copy and the uniformly close continuous vectors.
+Finally continuous paths form a closed set in \(J_1\) and the limiting process has positive jumps
+almost surely on any nontrivial interval, since the intensity above \(\epsilon\) is
+\(2\pi^2/(e^\epsilon-1)\).
+
+\subsection{A pulse on the shorter clock}\label{sub:22.1}
+
+The kernel can exclude tightness only if the input arrives quickly enough.
+We show that with positive probability a macroscopic rise is concentrated in
+\(o(L^2)\) laboratory time. Put \(\mathfrak D=H_0-\kappa_L
+A\ge0\). For each fixed \(\epsilon>0\),
+\begin{equation}\label{eq:85}
+ \frac1{L^2}\int_{s_0}^{(H-1)T}\mathbf{1}_{t<\tau}
+                    \mathbf{1}_{\{\mathfrak D(t)>\epsilon\}}dt
+      \xrightarrow{\mathbb P}0.
+\end{equation}
+On compact containment the weight error on \([Db,L-Db]\) is a relative \(O(1/(D-1))\)
+by~\eqn{68},~\eqn{69}. Choose \(D\) large. On \([0,Db]\) the cost is \(O_D(b^3/T)\) by~\eqn{75},
+whose proof covers any fixed multiple of \(b\). In the quadratic test of \subsect{18.4} move the
+start to \(L-Db\). Now the endpoint and integrated cutoff costs are \(O_D(b^2 e^{cR_0}T)\), and the
+loss costs at most \(O_D(L^{-400}b^2 e^{cR_0}T^2)\). Multiplication by the weight bound
+\(O_D(b/T)\) gives \(O_D(b^3 L^\eta)=o(L^2)\) in unscaled time integral. The remaining tail costs
+\(O(1)\). This proves~\eqn{85}, the analogue of~\eqn{57}, by Markov's inequality and removal
+of the cap.
+
+There are therefore deterministic \(\delta_n,\epsilon_n\downarrow0\) such that with probability
+tending to one on survival every interval of length \(\delta_n L^2\) in this range contains a point
+of discrepancy at most \(\epsilon_n\) (take successive tolerances \(1/j\) and lengths \(2L^2/j\)).
+For a bounded scaled stopping time \(G_n\) in a fixed interior interval of \((0,H-2)\) and any
+deterministic \(\Delta_n\downarrow0\) we have
+\begin{equation}\label{eq:86}
+ \mathbf{1}_{\{TG_n<\tau,\ \mathfrak D(TG_n)\le\epsilon_n\}}
+                 (A^n_{G_n+\Delta_n}-A^n_{G_n})_+
+        \xrightarrow{\mathbb P}0.
+\end{equation}
+Use~\eqn{70} at \(\theta=2\) stopped at \(\tau\). Its scaled drift is bounded below by \(-C\) as in
+\subsect{18.1}. On the indicated starting event the expected signed change is at least
+\(-C\Delta_n\). The positive part is negligible in expectation by~\eqn{69}, the small starting
+discrepancy and the drawdown bound, since the test is bounded and the extra stop costs \(o(1)\).
+The negative part is then negligible as well. Invert the exponential on compact amplitude sets.
+This avoids any replacement of martingales at random times by~\eqn{79}.
+
+Extract a subsequence with \(A_{\rm in}\to a_0>0\), \(h/T\to h_0\). On fixed positive scaled times
+the absolute amplitude converges in finite-dimensional law to \(a_0 e^{\mathcal L_\psi}\) by
+\sect{20}. In a short interval \([p,q]\subset(h_0,h_0+S)\) choose a support value \(u>0\) at \(p\),
+and let \(v=2u\). For arbitrarily small fixed \(\epsilon>0\) there is positive probability for the
+limiting path to lie within \(\epsilon\) of \(u\) and then within \(\epsilon\) of \(v\), separated
+by one jump in the middle third. Indeed isolate an independent compound Poisson component with jump
+sizes in a small interval about \(\log2\), absorb its compensation into the remainder, and shorten
+\(q-p\) using right continuity of that remainder. The same open band event at grid points transfers
+with a uniform positive lower bound on each fixed fine grid. By diagonal choice use grids of
+spacing \(\Delta\downarrow0\) so slowly that \(\Delta T/L^2\to\infty\). Require the transition cell
+to be in the middle half. The drawdown estimate controls between grid points in each same-band cell
+up to another \(\epsilon\), and bounds the transition cell between \(u-2\epsilon\) and
+\(v+2\epsilon\).
+
+Take \(\epsilon<(v-u)/20\). From \(p\) let \(s_*\) be the first hit of \(u+4\epsilon\) from below
+and \(G_n\) the first time \(A^n\ge u+3\epsilon\) with discrepancy at most \(\epsilon_n\), both
+capped at \(q\). On the grid event outside vanishing errors these are in or just after the
+transition cell, with \(G_n\le s_*+\delta_n L^2/T\) by~\eqn{85} and drawdowns. The time
+\(G_n+2\Delta\) lies in the high band. Applying~\eqn{86} unconditionally with \(2\Delta\) yields
+\(A^n_{G_n}\ge v-3\epsilon\) there with vanishing exceptional probability. In particular
+\(G_n>s_*\). Thus a right input of mass \(v-u+O(\epsilon)+o(1)\) occurs on \([Ts_*,TG_n]\) of
+length \(o(L^2)\). This follows by the \(A_D\) identity, the negligible left input and \(\lambda_I
+L^2\to0\). On either side out to \(2M \ell_I^2\) for any fixed \(M\) the additional input is
+\(O(\epsilon)+o(1)\) by the same identity, the band bounds, first hit and drawdowns. None of the
+stopping rules used future grid values.
+
+\subsection{Three observations}\label{sub:22.2}
+
+Fix a finite set of depths, \(w_0>0\), then \(M>w_0+2\) such that \(|K_\alpha(s)-1|\le\zeta\) for
+\(s\ge M-1\) for all these depths. At times \(Ts_*+\ell_I^2(-M,w_0,M)\) the respective values of
+\(C_\alpha\) are
+\begin{equation}\label{eq:87}
+ \big(u,\ u+(v-u)K_\alpha(w_0),\ v\big)
+                  +O(\epsilon+\zeta v)+o_{\mathbb P}(1) .
+\end{equation}
+For the old input through \(Ts_*-2M\ell_I^2\) use the budget and the bound \(\zeta\). Use uniform
+continuity on the short pulse and boundedness on the two neighboring portions. The error constants
+can be chosen independent of fixed \(M\) after taking the limit. First choose the desired kernel
+gap, next \(\zeta,M\), then \(\epsilon\), then the short interval and grids above. This keeps the
+probability lower bound positive. Moving to the nearest observation mesh times is harmless by the
+short modulus after the linear motion is removed.
+
+For \(\alpha>1/2\) choose \(w_0\) giving the strict overshoot~\eqn{84}. The middle logarithm
+exceeds both endpoint logarithms by a fixed amount. For two distinct depths at most \(1/2\) choose
+\(w_0\) where the kernels differ by~\eqn{84}. The middle log vector has distinct entries whereas
+the two log endpoints are diagonal up to arbitrarily small error. Its distance to their straight
+segment is bounded below by the difference of the two ideal middle logarithms divided by
+\(\sqrt2\), up to the errors. Translations by the initial vector leave this distance unchanged and
+the smooth drift in~\eqn{83} changes by \(o(1)\) on the triple. These intervals have scaled length
+tending to zero. The necessary completed-graph modulus for scalar, respectively strong vector,
+\(M_1\) tightness fails. A coordinate projection of a strong parametric representation is a scalar
+one, so any list containing an outer coordinate fails also. This proves \thm{6}.\hfill\(\square\)
+
+\section{What a deterministic observer sees near the tip}\label{sec:23}
+
+The first step in the proof of \thm{7} is to bound what is visible at a prescribed time. The
+second, in \sect{24}, finds an excursion at a randomly selected mesh point. In the following
+estimates \(t/T\) ranges over a fixed compact subinterval of \((0,H-2)\), leaving room on both
+sides. Write \(\mu=n V\) for the \emph{density} in frame coordinates. All deterministic-time
+estimates are uniform on this interval. We first show that for every real sequence
+\[
+ j=j_n\to\infty,\qquad j=o(L),\qquad \Xi_j=e^{cj}/j^2,
+\]
+and every fixed \(A_0\),
+\begin{equation}\label{eq:88}
+ \frac{\displaystyle\int_{L-j-A_0}^\infty\mu(t,y)\,dy+
+              \sup_{y\ge L-j-A_0}\mu(t,y)}{\Xi_j}
+            \xrightarrow{\mathbb P}0.
+\end{equation}
+This is a moving estimate even when \(j\) grows more slowly than \(\log L\). A bound on the
+projection at a single time with an unspecified \(o(1)\) error would not give~\eqn{88}.
+
+\subsection{A disappearing boundary input}\label{sub:23.1}
+
+Fix a large constant \(M\ge1\) and work up to \(\tau_M\) of \subsect{18.1}. On \([i_0,\tau_M)\),
+\(H_0\le C_M\) since the test weight on \([0,M+1]\) is \(O_M(T^{-1})\) and \(p_i(y)/p_i(y-M)\le
+C_M\) beyond it by~\eqn{68} and the scalar comparisons. For the stopped exponential in~\eqn{79} at
+shift zero, the bracket rate in laboratory time is \(2(F_0^1)^2 V_0^{\rm tip}\).
+By~\eqn{62},~\eqn{72} it dominates a fixed \(M\)-dependent positive multiple of the integral of
+\(\mu\) over \([L+M+8,L+M+9]\) before \(\tau_M\), which is earlier than or equal to \(\tau\) for
+large \(n\). Thus~\eqn{80} implies
+\begin{equation}\label{eq:89}
+ \mathbb E\int_{t-L^2}^t\mathbf{1}_{\{s<\tau_M\}}
+           \int_{L+M+8}^{L+M+9}\mu(s,y)\,dy\,ds=o_M(1).
+\end{equation}
+Here \(o_M(1)\) means convergence with \(M\) fixed. This estimate for a time interval of length
+\(L^2\) uses the \emph{square} of the stopped test.
+
+Put \(D=L-y\). For \(-6\le D\le j+A_0+20\) the deterministic-time mean on survival satisfies
+\begin{equation}\label{eq:90}
+ \mathbb E[\mathbf{1}_{\{t<\tau_M\}}\mu(t,y)]
+ \le C_M e^{cD}\left(\frac{1+D_+}{T}
+                  +\frac{o_M(1)}{(1+D_+)^2}\right).
+\end{equation}
+To see this, evolve \(z\) over the last \(L^2\) on an interval with left end averaged uniformly
+over \([L/4,L/3]\) and right end over \([L+M+8,L+M+9]\). For the stopped expectation keep positive
+initial and boundary terms until stopping and discard the nonpositive loss. Rigorously, test with
+the positive backwards Dirichlet kernel for a smooth nonnegative terminal density in the interior,
+stop at \(t\wedge\tau_M\) on survival at the start, and discard the nonnegative pairing on early
+exit. Extension by zero contributes the two positive inward derivatives at the boundaries.
+Approximate atoms after taking expectations. All tests at this step are deterministic and at fixed
+\(n\) the local integrands are bounded.
+
+For right end \(R'\) the surviving initial moment \(\int (R'-v)z(t-L^2,v)\,dv\) over the interval
+is \(O_M(T)\) since the weight \(W(v-M)\) dominates a multiple of \((R'-v)l\) there. Reflection
+from that end bounds the initial kernel by \(C(R'-y)(R'-v)/L^3\). For the left input the Poisson
+kernel is at most \(C(R'-y)/L^3\) by the intermediate-hit estimate, with the potential factor at
+most \(e^{\pi^2}\). The averaged left trace is at most \(C_M L\) by \(H_M\le1\) on survival. These
+terms give \(O_M(1+D_+)\) for \(z\). On the right the kernel is at most \(C/(R'-y)^2\) by the free
+hitting density and \(R'-y\gtrsim1+D_+\). Its averaged boundary integral in \(z\) units is
+\(o_M(T)\) by~\eqn{89}. Multiply by \(n e^{-cy}\asymp e^{cD}/T\). This proves~\eqn{90}.
+
+Integrating~\eqn{90} over the stated range gives \(o_M(\Xi_j)\), since \(j^3/T\to0\) and the
+integrals of the two exponentially weighted factors are bounded by constants times their endpoint
+orders. Beyond \(L+1\), \(H_M\le1\) bounds the total \(\mu\)-mass by \(C_M\). We have proved the
+first part of~\eqn{88} after letting \(M\) grow. The same estimates hold on the preceding bounded
+time intervals with any fixed enlargement of \(A_0\).
+
+\subsection{Excluding arbitrarily small survivors well ahead}\label{sub:23.2}
+
+We need also, for every fixed \(C_0\),
+\begin{equation}\label{eq:91}
+ \mathbb P\{\exists y>L-C_0:V(t,y)>0\}=o(1).
+\end{equation}
+This is~\eqn{59} with the modified local variance. From~\eqn{79}, compact containment and~\eqn{69},
+\(H_0-\kappa_L A=o_{\mathbb P}(1)\) at \(t-1\). Hence the mass of \(\mu(t-1)\) beyond \(L-K\) tends
+to zero in probability for any fixed \(K\), since the test weight there is bounded below after
+division by \(n\) and the interval is outside \(I\).
+
+For clarity let \(R'=L-C_0\), \(v=t-s\in(0,1]\), and use
+\(\varphi(s,y)=C v^{-1}\exp(-((R'-y)_+)^2/(8v))\).
+For sufficiently large \(C\),
+\((\partial_s+\partial_{yy}-2c\partial_y+1)\varphi\le c_0\varphi^2/2\)
+using the lower variance constant of~\eqn{65}. Indeed divide by \(\varphi/v\) to bound the left by
+\(2-((R'-y)_+)^2/(16v)\). Cut \(\varphi\) smoothly from zero to full size on \([b,b+1]\), with
+Gaussian error \(O(e^{-\delta L^2})\). Until the first failure of \(V\) being small throughout
+\(y\ge b\), the drift of \(1-\exp(-\int\varphi\mu)\) is bounded above by \(C n e^{-\delta L^2}\) by
+Itô. That failure has probability \(o(1)\) by~\eqn{72} and the far-right bound. The initial pairing
+at \(t-1\) is \(o_{\mathbb P}(1)\) since on \([b,L-K]\) its ratio to the \(H_M\) integrand is at
+most \(C_M\exp(c(L-y)-(R'-y)^2/8)\), uniformly small as \(K\) increases. Use~\eqn{73} to remove
+\(M\). At \(t\) any surviving positive point beyond \(R'\) forces divergence of the pairing by
+continuity. Stop first at \(t-\varepsilon\), remove spatial cutoffs, then use Fatou. This
+proves~\eqn{91}.
+
+For fixed \(n\) and fixed positive observation time the same argument with \(R'\to\infty\) and
+cutoff near \(R'/2\) gives an exponentially decaying support tail by the first-moment and unit-box
+estimates, with constants allowed to depend on \(n,t\). Shorten the lookback to \(\min(1,t/2)\) if
+needed. This ensures finiteness and integrability of all the positions in \thm{7}, regardless of
+threshold size.
+
+\subsection{A local supremum estimate for arbitrarily slow growth}\label{sub:23.3}
+
+A Hölder estimate for \(V\) with constants independent of \(n\) would lose an exponential factor
+when applied to \(\mu\). We instead localize the mass and then improve moments on nested intervals.
+Write \(B'=\Xi_j\to\infty\) and \(a=L-j-A_0\). Use a smooth cutoff \(\chi\) zero below \(a-16\) and
+one above \(a-15\), with bounded derivatives. From time \(t-6\) on survival of \(\tau_M\), the
+positive drift of \(\int\chi\mu\) is at most \(C\int_{a-16}^\infty\mu\). The estimates
+after~\eqn{90} and optional stopping show that hitting \(\varepsilon B'\) before \(t\wedge\tau_M\)
+costs \(o_M(1)\) for any fixed \(\varepsilon>0\), including immediate hits. The same argument
+includes a tie at \(t\). Use the earlier of this stop and \(\tau_M\), denoted by \(\vartheta\),
+taking it to be \(t-6\) if already stopped. Before \(\vartheta\), the mass above \(a-15\) is at
+most \(\varepsilon B'\). In estimates below take \(0<\varepsilon\le1\).
+
+On a unit interval \(I'\) in \([a,L+1]\) take a smooth spatial cutoff equal to 1 on its half-unit
+enlargement and zero off its unit enlargement. For a terminal time \(s\) at least one unit after
+the current starting time, apply the mild formula over \([s-1,s]\) to the cutoff times \(\mu\),
+retaining the bounded advection and unit growth in the kernel. On survival to \(s\) the initial
+term and the two cutoff derivative terms are bounded by \(C\varepsilon B'\) at points of \(I'\).
+Indeed derivatives of the heat kernel, even near terminal time, are bounded at distance at least
+\(1/2\) for times up to one with bounded advection. The drift loss is nonpositive. The remaining
+term is the stochastic convolution with integrand stopped before \(\vartheta\) and local variance
+bounded by \(C\mu\). The same assertion holds on each wider interval used below whose enlarged
+support stays above \(a-15\).
+
+More explicitly start with the pointwise first moment of \(\mathbf{1}_{\{s<\vartheta\}}\mu(s,y)\)
+bounded by \(C_M B'\) on \([t-6,t]\times[a-10,L+6]\) by~\eqn{90}. On shrinking that interval by one
+at each end and skipping the first time unit, a bound \(C_{p,M}(B')^p\) for moment \(p\) yields
+\(C_{2p,M}(B')^{2p}\) for moment \(2p\). Apply the martingale moment inequality to the stopped
+convolution, followed by Minkowski to its bracket and \(\int_0^1\|p_v\|_2^2dv<\infty\). The
+convolution itself has \(2p\)-norm at most \(C_{p,M}\sqrt{B'}\). Use unit cutoffs also for
+individual centers, supported within distance one and equal to one within distance \(1/2\).
+
+After three such steps the eighth moment is available through \([a-7,L+3]\). At final time \(t\) on
+each target unit interval the stopped convolution has eighth-norm at most \(C_M\sqrt{B'}\) and
+spatial increments of eighth-norm at most \(C_M\sqrt{B'}|x-x'|^{1/2}\) by the squared heat
+difference estimate and the fourth-moment bound. Dyadic chaining on the interval gives the same
+bound for its supremum norm in \(L^8\). Cover \([a,L]\) by \(O(1+j)\) unit intervals, allowing an
+overhang of at most one. The probability that one of these suprema exceeds \(\varepsilon B'\) is
+\(O_M((1+j)\varepsilon^{-8}(B')^{-4})=o(1)\). On survival the deterministic part costs at most
+\(C\varepsilon B'\). Beyond \(L\) use~\eqn{91}. Let \(M\) increase and \(\varepsilon\) decrease.
+This finishes~\eqn{88}.
+
+\section{Observation at a random mesh time}\label{sec:24}
+
+\subsection{A seed of fixed rescaled mass}\label{sub:24.1}
+
+Pass to a subsequence as in \subsect{22.1}. There exist a fixed interior positive scaled interval
+\([p_1,p_2]\) leaving a fixed time margin on both sides, constants \(K,\delta_0,p_0>0\) and a
+stopping rule that with probability at least \(p_0\) finds, before the large stop, a segment
+\([y_*,y_*+3]\) in \(y\ge L-K\) with \(\int_{y_*}^{y_*+3}\mu\ge\delta_0\). We give the bracket
+argument since a first moment of the density would not imply this claim.
+
+Choose the interval so a fixed difference of the test \(F_0^1\) between its ends has probability
+bounded below, while the main drift bound times interval length is less than a quarter of that
+difference. This is possible by the limiting jump event used in \subsect{22.1} and~\eqn{79}. Fix
+\(M\) so large that the probability of a stop \(\tau_M\) is less than one eighth of the lower bound
+eventually. Start on survival and stop in addition at the first seed as below. If the latter event
+has probability less than a quarter of the lower bound, the stopped test martingale has expected
+bracket bounded below by a positive constant by the isometry, since the integrated error is
+\(o_{L^1}(1)\) up to the earlier stop. All following integrals are on this stopped interval.
+
+The estimates of \subsect{18.4} at \(M\) give expected time-integrated mass of \(\mu\) above
+\(L+M\) bounded by \(C_M\). With the quadratic test of \subsect{22.1} starting at \(L-i-1\) for
+integers \(0\le i\le L/2\) the expected time integral of \(\int_{L-i-1}^{L+M}z\) is bounded by
+\(C_M(1+i)^2 T\). Thus on \([L-i-1,L-i]\) the expected integrated \(\mu\)-mass is at most \(C_M
+e^{ci}(1+i)^2\). Since \(p_k(y)\le C(1+i)e^{-ci}\) there for each type \(k\), the contribution to
+the bracket from below \(L-K'\) is at most
+\(C_M\sum_{i\ge K'}(1+i)^4e^{-ci}+o(1)\), for integer \(K'\). Below \(L/2\) use \(\sup p_k\le
+CLe^{-cL/2}\) and \(H_0 e^{-2H_0}\le C\). Take \(K'\) large to make this smaller than one third of
+the required bracket.
+
+On the remainder use smooth nonnegative translated cutoffs \(\zeta_i\le1\) equal to 1 on the
+successive unit intervals from \(L-K'\) to infinity, supported on their unit enlargements. Stop at
+the first \(Q_i=\int\zeta_i\mu\ge\delta_0\), counting immediate hits. The tail control in \sect{16}
+ensures attainment and measurability. Excluding immediate hits, the terminal sum of squares is at
+most \(\delta_0\sum Q_i\le C_{K',M}\delta_0\) by \(H_M\le1\) and finite overlap. The sum of
+absolute drift rates is bounded by \(C\int_{L-K'-1}^\infty\mu\) with bounded expected time integral
+by the previous bounds. Apply the square identities and sum first finitely. The expected sum of
+integrated brackets is at most \(C_{K',M}\delta_0\). On the remaining region the test bracket is
+bounded by a constant times that sum, because \(l^\top G l\ge c_0 V\) for small \(V\) and \(p^\top
+Gp\le C V\). Here one may include the superpolynomial far-right small-density stop from \sect{21}
+so~\eqn{72} extends to infinity. For small \(\delta_0\) this contradicts the bracket lower bound.
+This proves the claim with \(K=K'+1\), as in \sect{14}. The hit location can be taken from the
+indicated countable family. By the exponential mass stop it is below \(L^4/4\) for all large \(n\)
+(otherwise even the whole tail there has \(\mu\)-mass \(o(1)\)).
+
+\subsection{From one seed to a whole range of thresholds}\label{sub:24.2}
+
+Write \(\varsigma\) for the successful laboratory hit, and \(R'=y_*+4\). In the moving frame use
+the inward coordinate \(x=R'-y\) on \((0,2j)\), so the seed is in \([1,4]\). Take any \(j\ge j_0\)
+with \(j=o(L)\), including sufficiently large fixed \(j\). Let \(t'\) be the next laboratory mesh
+time at or after \(\varsigma+j^2\), so \(D'=t'-\varsigma\in[j^2,j^2+1]\). The interval is inside
+the observation window for all large \(n\). We claim that for some constants \(\eta_0,p_*>0\)
+independent of \(j\) there is probability at least \(p_*\) of
+\begin{equation}\label{eq:92}
+ n\int_{j}^{j+1} w^\top U(t',R'-x)\,dx
+                     > \eta_0 e^{cj}/j^2 .
+\end{equation}
+This is an event on successful hits. It suffices to work along any deterministic choice of \(j\) as
+above. The constants may depend on \(w\). The construction uses a killed backwards test so no
+uncontrolled positive boundary contribution is charged to a second moment.
+
+On the moving interval up to the large stop, \(U\) is so small by~\eqn{72} that
+\(F(U,\mathcal{K}U)\ge B_\varepsilon U\) for \(\varepsilon=L^{-300}\) and
+\(B_\varepsilon=B-\varepsilon(B+b_0 I)\). This uses \(j=o(L)\), the bound on \(R'\) and~\eqn{61}.
+Use elapsed \emph{backward} time \(s=t'-t\) and set
+\[
+ b(s)=\exp((B_\varepsilon^\top-I)s)w.
+\]
+This vector is nonnegative and bounded, and for \(s\in[j^2,j^2+1]\) all entries are bounded below
+by a positive constant for large \(j_0,n\). Indeed the semigroup equals
+\(e^{-\varepsilon(1+b_0)s}\) times the original shifted adjoint semigroup at time
+\((1-\varepsilon)s\), whose limit applied to \(w\) is \(l(r^\top w)\). For the variance control
+near \(s=0\) we use the following refinement, which allows some \(w_i\) to vanish.
+
+\paragraph{Small times and vanishing weights.} For a general covariance~\eqn{62} the bound
+\(G_{ii}\le C U_i\) can fail as \(U_i\) approaches zero much faster than the other coordinates. On
+the chosen strip write
+\[
+ G\preceq C\operatorname{diag}(U_i)+\omega_n V I,\qquad
+ \omega_n\downarrow0
+\]
+by~\eqn{62}, where \(\preceq\) is quadratic-form order. We will absorb the second term by a
+separate deterministic error estimate below, without any lower bound on the components of \(b(0)\).
+For \(s\ge1\) and \(s\le D'\) the components of \(b\) are bounded above and below uniformly, so
+\(b^\top G b\le C b^\top U\) directly. For \(0\le s\le1\) use \(b^\top G b\le C b^\top U+C\omega_n
+V\). For example in two types take diagonal covariance \(G_{11}=(1-x)(x+yx^{1/4})\),
+\(G_{22}=y(1-y)\) at \((x,y)\). The extra term is \(o(x+y)\), yet at \((x,y)=(t^4,t)\) the ratio
+\(G_{11}/x=(1-t^4)(1+t^{-2})\) diverges as \(t\downarrow0\). Thus the last unit of time needs
+separate treatment even for diagonal noise when \(w\) selects just the first type.
+
+Choose a smooth nonnegative \(\chi\le1\), supported in \((0,1)\) with positive integral. Let \(v\)
+solve on \((0,2j)\) with zero boundary
+\[
+ v_s=v_{xx}+k^2v-C_1 e^{-cx}v^2,\qquad v(0,x)=a j^2\chi(x-j),
+ \quad \varphi(s,x)=e^{-cx}v(s,x),
+\]
+where \(a>0\) is a small fixed constant. Thus
+\(\varphi_s=\varphi_{xx}+2c\varphi_x+\varphi-C_1\varphi^2\).
+Consider
+\[
+ Y(t)=n\int_0^{2j}\varphi(t'-t,x)b(t'-t)^\top U(t,R'-x)\,dx .
+\]
+The forward vector in \(x\) has advection \(-2c\). The backwards derivative cancels the adjoint
+with \(B_\varepsilon\), leaving nonnegative inward boundary terms and drift at least \(C_1
+n\int\varphi^2 b^\top U\). The half-bracket is \((n/2)\int\varphi^2 b^\top G b\). With \(C_1\)
+fixed large, \(1-e^{-Y}\) therefore has nonnegative drift up to the error
+\[
+ C\omega_n\,\mathbf{1}_{\{0\le t'-t\le1\}}\int\varphi^2\mu(t,R'-x)\,dx .
+\]
+To bound it, stop also at \(\tau_{M'}\) for a larger \emph{fixed} \(M'\) to be chosen after the
+positive lower bound. For \(0\le s\le1\), the linear heat bound gives \(\varphi^2\le C a^2 j^4
+e^{-2cx}\exp(-\operatorname{dist}(x,[j,j+1])^2/4)\). On this whole strip, \(H_{M'}\le1\) and the
+test weights give \(\int_0^{2j}e^{-cx}\mu(t,R'-x)dx\le C_{K,M'}\) because \(R'\ge L-K\) and
+\(p_i(y-M')\gtrsim_{K,M'} e^{-cx}\) there. Hence the integrated error is \(O_{K,M'}(\omega_n)\)
+uniformly in \(j\), as \(j^4 e^{-cj}\) is bounded. This order of choosing \(M'\) avoids charging
+the small probability of a fixed exit against an unknown success bound. All test parameters are
+known at \(\varsigma\). One can apply optional sampling first with fixed terminal mesh time and
+seed segment and then partition the starting event by these countably many choices. Dirichlet
+extension by zero is justified by approximation as in~\eqn{70}.
+
+We verify a uniform lower bound at backward time \(D'\). Let \(v_0\) be the linear solution from
+the same initial data. At \(x\in[1,4]\) and \(s\in[j^2,j^2+1]\),
+\(v_0(s,x)\ge c_2 a\), by scaling to the interval \((0,2)\) and using the strictly positive inward
+derivative of its heat kernel at times in \([1,2]\) from starting points near 1. For \(0<x\le j/2\)
+and \(0\le s\le D'\) the reflected half-line estimate gives \(v_0(s,x)\le C a x\). Indeed the
+kernel at \(w\in[j,j+1]\) is bounded by \(C xj s^{-3/2}e^{-c_2 j^2/s}\) and \(e^{k^2D'}\) is
+bounded. For \(x>j/2\) use \(v_0\le C a j^2\). The loss \(v_0-v\) is nonnegative and at
+\(x\in[1,4]\) at most
+\[
+ C\int_0^{2j}\min(x,z)e^{-cz}\sup_{0\le s\le D'}v_0(s,z)^2\,dz
+ \le C' a^2
+\]
+by the half-line Green kernel and \(k^2D'=o(1)\) (also true for fixed \(j\)). Thus \(v(D',x)\ge c_2
+a/2\) after fixing \(a\) sufficiently small. In particular \(1-e^{-Y(\varsigma)}\ge b_{\rm hit}>0\)
+on a hit, where the positive bound depends on the seed and is independent of \(j,n,M'\).
+
+Choose \(M'\) so that \(\mathbb P(\tau_{M'}\le HT)<p_0 b_{\rm hit}/4\) eventually by~\eqn{73}.
+Apply the stopped drift inequality on successful hits before \(\tau_{M'}\) and discard subsequent
+exits, using \(0\le1-e^{-Y}\le1\). The expectation of the terminal bounded test on successful
+surviving hits is at least \(p_0 b_{\rm hit}/2\) eventually. But
+\[
+ Y(t')\le a j^2 e^{-cj}\, n\int_j^{j+1} w^\top U(t',R'-x)\,dx .
+\]
+Since \(1-e^{-Y}\le\min(1,Y)\), this proves~\eqn{92} with fixed positive constants. This argument
+does not assume a type mix at the seed or use any stopping-time Markov property of the solution.
+
+\paragraph{Constants in the heat comparison.} For \(j\ge8\), \(c\ge1/2\), \(k^2D'\le1\) and
+\(\int\chi\ge1/2\), one can take \(c_2=1/1944\) in the linear lower bound. On \((0,2)\) the ratio
+of the absolute sum of higher modes to the first is bounded by
+\(\sum_{i\ge2}i^2e^{-(i^2-1)\pi^2/4}<1/2\). Indeed \(\pi^2>9\) and \(e^2>7\) give the geometric
+majorant beginning with \(4/7^3\) and ratio \(9/(4\cdot7^5)\). The two first sines are at least
+\(1/j\) and \(1/2\), the first exponential at least \(e^{-5}>1/243\). Use the extra \(1/j\) from
+scaling the density. In the reflected upper bound one can take \(720 a x\) since
+\(6u^{3/2}e^{-u/16}\le6\cdot24^{3/2}<720\) for \(u=j^2/s\) by maximization. The remaining upper
+bound is \(3aj^2\). Thus a valid \(C'\) is \(3C_1(720^2\cdot96+72\cdot16^4)\), using
+\(\int_0^\infty z^3 e^{-z/2}dz=96\) and \(\sup_{j>0} j^4e^{-j/4}\le16^4\). These conservative
+constants show explicitly that \(a\) need not decrease with \(j\).
+
+\subsection{Centering cannot hide the excursion}\label{sub:24.3}
+
+If \(nq_n\to\infty\) with \(\log(nq_n)=o(L)\), choose the large root
+\(\eta_0 e^{cj}/j^2=2nq_n\). It satisfies \(j\to\infty\) and \(j=o(L)\) by taking logarithms on the
+increasing branch. By~\eqn{92} a unit interval at or beyond frame location \(L-j-C_2\) has mass
+exceeding \(q_n\) and contains a point with density exceeding \(q_n\), with probability bounded
+below. The constant \(C_2\) depends only on the seed location bound. At every deterministic time in
+the enlarged interior interval, with probability tending to one both positions lie below
+\(L-j-A_0\) in frame coordinates for \emph{every fixed} \(A_0\), by~\eqn{88} and \(w^\top U\le C V\).
+For bounded \(nq_n\) choose a sufficiently large fixed \(j\) instead, and use~\eqn{91} for the
+deterministic times. This includes the support endpoint. Any sequence in \thm{7} has a subsequence
+of one of these kinds.
+
+Take two independent copies with the same law and grid. In each choose the first mesh time in the
+fixed enlarged interior interval with the stated high position, on success. Both succeed with
+probability at least \(p_*^2\). At the time selected by one copy the other is below the low cutoff
+except on probability \(o(1)\) by independence and the uniform deterministic-time bound. This
+estimate does not condition the other copy on success. Hence the difference of the positions
+reaches both signs with magnitude at least \(A_0-C_2\) on an event of probability at least
+\(p_*^2-o(1)\). Differencing displacements subtracts a constant, leaving the oscillation unchanged,
+and any common deterministic centering cancels. The sum of the two oscillations bounds the
+oscillation of the difference, and each oscillation is at most twice its supremum norm. In
+particular for any \(B>0\) choose \(A_0>C_2+2B\). At least one copy has oscillation greater than
+\(2B\) on this event. Its supremum norm then exceeds \(B\). By exchangeability the limsup of each
+single-copy tail probability at \(B\) is at least \(p_*^2/2\). This proves \thm{7} for systems.
+
+\subsection{Transfer to the full scalar class}\label{sub:24.4}
+
+For the scalar assumptions of the introduction, restore the scalar normalization \(n=N/\gamma_0\) and \(T=(\log
+n)^3\), and take \(\mu=nU\).
+Use~\eqn{3},~\eqn{4},~\eqn{11},~\eqn{13},~\eqn{23}--\eqn{28},~\eqn{42}--\eqn{44}
+and~\eqn{57}--\eqn{59}. The short bracket estimate~\eqn{80} follows from~\eqn{28},~\eqn{42} and the
+increment law by the same square argument. The proof of~\eqn{88} uses the heat inequality, the
+exponential tests, the bracket bounds and the support bound~\eqn{59}. The seed is supplied by
+\sect{14}. In \subsect{24.2} the strip bounds reduce to \(f(U)\ge(1-C L^{-400})U\) and \(g(U)\le C
+U\). Take \(b(s)=\exp(-C L^{-400}s)\) and omit the small-time covariance error. The two-copy
+argument now proves \thm{7} for both models.\hfill\(\square\)
+
+\paragraph{The common centered representation.}
+For the conclusions about vectors and curves we need~\eqn{83} jointly for every scalar marker in
+the list. The positive input identity is~\eqn{33}. At depth zero use~\eqn{35},~\eqn{36},~\eqn{48}
+and the inverse representation~\eqn{49}. At a fractional depth use the inversion, uniform
+integrability and centering argument following~\eqn{55} in \sect{11}. Denote the resulting
+transmitted amplitudes by \(C_{N,\alpha}\), with \(C_{N,0}=C_N\). Thus for each such inverse
+\[
+ \sup_{0\le s\le S}
+ \left|Z_N(s)-\{\Delta\log C_{N,\alpha}(s)-\beta s\}\right|
+ \xrightarrow{\mathbb P}0,
+\]
+where \(\Delta\) acts on the laboratory-time function as in the introduction, with the floor used
+in~\eqn{48}. The same holds for whole-line crossings precisely under the hypotheses of \sect{12},
+by the simultaneous comparison and the uniform bound on the mean error there.
+
+For a scalar mass \(M\) the finite wave offset used in~\eqn{82} may fail when \(f'(1)=0\). For
+instance take \(f(u)=u(1-u)^2\) and \(g(u)=u(1-u)\). If \(D=1-W\) for the scalar critical wave,
+monotonicity gives
+\[
+ D'(y)=\int_{-\infty}^y e^{-2(y-z)}(1-D(z))D(z)^2\,dz\le D(y)^2/2 .
+\]
+Hence \(D(y)\ge[D(y_0)^{-1}+(y_0-y)/2]^{-1}\) for \(y<y_0\), and the left deficit has infinite
+integral. We use the two-copy argument in \subsect{rear} and \thm{1}, which give, under each mass's
+own rear hypotheses,
+\[
+ \sup_{0\le s\le S}
+ \left|Z_{N,M}(s)-Z_{N,P_{1/2}}(s)\right|
+ \xrightarrow{\mathbb P}0.
+\]
+Here both displacements have been centered by their own expectations. This transfers the depth-zero
+representation without integrating a single wave over the rear. For lists consisting only of
+masses,~\eqn{52} and \thm{2} also allow anchors earlier than \(L^2\) by inserting the short
+constant piece. No mean expansion at these early anchors or for degenerate mass offsets is
+required.
+
+Finally \sect{13} provides the pulse event and~\eqn{58} the stopping estimate for the scalar
+amplitude. Formula~\eqn{87} therefore applies to the common finite list. The uniform centered
+errors tend to zero in probability in the oriented curve distance by matching equal times, and in
+\(L^p\) by the bound \(S^{1/p}\) times the uniform error. This proves the strong vector \(M_1\)
+distinction and provides all the scalar inputs needed in \sect{25} without a subhomogeneity
+assumption on \(f\).
+
+\section{The joint curve of every jump}\label{sec:25}
+
+The preceding non-tightness argument used one jump with positive probability. In fact the
+stochastic estimates identify the excursions at \emph{all} jumps. We use a time--space curve
+formulation. For the related general theory of decorated limits see \cite[Section~4]{FFMT}. We give
+the metric and the argument here, so the proof is self-contained.
+
+For continuous oriented curves in \([0,S]\times\mathbb R^{d_*}\) parametrized on \([0,1]\) use the
+distance
+\(\inf_\lambda\sup_u\|f(u)-g(\lambda(u))\|\) over increasing homeomorphisms of \([0,1]\),
+identifying curves at distance zero. Time is a coordinate of these curves. An ordinary continuous
+vector path is represented by its graph traversed in increasing time. For a scalar càdlàg path
+\(Y\) with only positive jumps and a list of depths
+\(\boldsymbol\alpha=(\alpha_1,\ldots,\alpha_{d_*})\) define \(\mathcal G_{\boldsymbol\alpha}(Y)\) as
+follows. Follow \((s,Y(s)\mathbf{1})\), inserting at every jump \(x=\Delta Y(s)>0\) the oriented
+curve at time \(s\)
+\begin{equation}\label{eq:93}
+ \left( Y(s-)+\log[1+(e^x-1)K_{\alpha_i}(v)]\right)_{i=1}^{d_*},
+                  \qquad 0\le v\le\infty,\quad K_{\alpha_i}(\infty)=1.
+\end{equation}
+Here \(\Delta Y(s)\) denotes a jump, distinct from the front displacement notation. One can
+enumerate jumps in decreasing size, breaking ties by time, insert intervals of lengths \(2^{-j}\),
+use \(v/(1+v)\) as the fraction traversed, and rescale the extended domain. The resulting curve is
+continuous, since the extra deviations at jumps of size \(x\le1\) are \(O_{\boldsymbol\alpha}(x)\)
+and there are only finitely many jumps above each positive size. The construction is measurable.
+For example enumerate first in size bands by time, using the Borel jump times and sizes of càdlàg
+paths, and form the increasing clock by summing the assigned lengths. Its generalized inverse and
+the inserted-interval evaluations at rational parameters are measurable and determine the
+continuous curve. Positive summable choices and enumerations give the same oriented curve by
+matching the intervals in temporal order.
+
+\begin{theorem}[The joint path at every jump]\label{thm:8}
+Consider a fixed finite list as in \thm{6} or a list of scalar markers from
+Theorems~\ref{thm:1}--\ref{thm:3} under their respective hypotheses, with common anchor and
+limiting depths \(\alpha_i<1\). In the oriented curve metric the graph of the centered displacement
+vector converges in law to \(\mathcal G_{\boldsymbol\alpha}(\mathcal L_0)\). Jointly with this
+convergence, for every fixed \(1\le p<\infty\) the path converges in distribution in
+\(L^p([0,S];\mathbb R^{d_*})\) to \(\mathcal L_0\mathbf{1}\).
+
+For either \(M_1\) or \(M_2\), a coordinate is tight exactly for \(\alpha_i\le1/2\), and the vector
+is tight in the strong topology exactly when all \(\alpha_i\) agree and are at most \(1/2\). In
+these cases one has convergence to the indicated limit. Strong \(M_2\) uses Hausdorff distance
+between graphs completed by straight segments.
+
+Write \(m_\alpha=\max_{[0,\infty]}K_\alpha\). With \(Y=\mathcal L_0\) the limiting maximum of the
+centered path in distribution is
+\[
+ \max\left\{\sup_s Y(s),\quad
+       \sup_{\Delta Y(s)>0}\left[Y(s-)+
+        \log(1+(e^{\Delta Y(s)}-1)m_\alpha)\right]\right\}.
+\]
+The limiting minimum is \(\inf_s Y(s)\), jointly.
+\end{theorem}
+
+\begin{proof}
+A single pulse suffices to disprove tightness. To identify the limit curve we must locate the input
+at every jump on one probability space.
+
+For lists of masses started before \(L^2\), apply \subsect{21.1} for systems and \eqn{52} for the scalar class. The initial centered piece
+has vanishing height and length, and the corresponding excess at the terminal end has vanishing
+oscillation by the scalar endpoint bound in \sect{22}. Collapsing these pieces costs \(o_{\mathbb
+P}(1)\) in the curve metric. Equivalently extend \(C_0\) constantly to the left of \(L^2\)
+in~\eqn{83}, using \subsect{18.2} and \subsect{21.1}. We can therefore work with the original range
+of anchors.
+
+Extract \(h/T\to h_0\) and \(A_{\rm in}\to a_0>0\). On \([0,H-2]\) let \(X_n(t)=A(i_0\vee Tt)\). By
+Sections~\ref{sec:18} and~\ref{sec:20} and the scalar drawdown and endpoint criterion in \sect{22},
+\[
+ X_n\ \Longrightarrow\ X(t)=a_0\exp(\mathcal L_\psi(t))\quad\text{in scalar } M_1.
+\]
+Indeed \subsect{18.2} treats the initial segment, and the increment law starts at \(s_0/T\) with
+asymptotically fixed initial value. Couple by the Skorokhod representation theorem to obtain almost
+sure \(M_1\) convergence. Carry the other continuous paths, input integrals, stops and mesh
+variables along by their conditional laws given \(X_n\) (all can be taken in standard Borel
+spaces). The martingale estimates were proved in the original filtrations. We transfer only the
+resulting probability bounds to the coupling.
+
+\paragraph{A common probability-one event.} Choose deterministic \(\rho_n\downarrow0\) sufficiently
+slowly that \(m/T=o(\rho_n)\) and \(d_{M_1}(X_n,X)=o_{\mathbb P}(\rho_n)\). For every rational
+triple \(p<q,z_0>0\) with \(0<p<q<H-2\), take the first time \(G\) on \([p,q]\) with \(X_n\ge z_0\)
+and \(\mathfrak D(TG)\le\epsilon_n\), capped at \(q\). Apply~\eqn{86} with \(\Delta_n=\rho_n\).
+Extract a further subsequence on which these countably many errors vanish almost surely, as do the
+metric error divided by \(\rho_n\), the drawdowns on intervals of length \(4\rho_n\), the failures
+of the good-window conclusion of~\eqn{85}, and the uniform errors in the input
+formula,~\eqn{81}--\eqn{83} and the recent left-input estimate. This is possible by diagonal
+extraction from convergence in probability. Use enlarged deterministic observation ranges for the
+latter estimates. In this realization the amplitudes are eventually bounded above and away from
+zero since \(X\) is the exponential of a bounded càdlàg path and the completed graphs converge.
+Statements below hold on this common full-probability set.
+
+\paragraph{Concentration at a jump.} Fix any jump at absolute scaled time \(t_0\in(h_0,h_0+S)\)
+with \(a=X(t_0-)\), \(b'=X(t_0)>a\). The endpoint times are a.s. continuity times. Completed-graph
+matching gives the following elementary facts for any \(t_n\to t_0\). All cluster values of
+\(X_n(t_n)\) are in \([a,b']\). If \(t_n\le t_0-\rho_n/4\) the values tend to \(a\), and if
+\(t_n\ge t_0+\rho_n/4\) they tend to \(b'\). This uses the time error \(o(\rho_n)\) and the
+respective one-sided limits, including for points on nearby completed segments.
+
+Choose a rational \(p_0<t_0\) sufficiently close that all left values and segments from \(p_0\) up
+to \(t_0\) lie strictly below \((a+b')/2\) with positive margin. Let \(t_n^*\) be the first
+midpoint crossing from \(p_0\), which exists for large \(n\) and lies within \(\rho_n/4\) of
+\(t_0\). We claim that the mass \(b'-a\) is delivered in a vanishing fraction of \(\ell_I^2\)
+around \(Tt_n^*\). Choose rationals
+\(a<z_0<z_1<(a+b')/2\), and \(p_0<p<t_0<q\) rational so that all left values and segments from
+\(p\) to just before \(t_0\) lie strictly below \(z_0\) with margin. The first crossing \(s_n\) of
+\(z_1\) from \(p\) and the first good time \(G\) for \((p,q,z_0)\) cannot precede \(t_0-\rho_n/4\),
+by graph matching (choose \(p\) inside the left neighborhood). The crossing occurs by
+\(t_0+\rho_n/4\). By~\eqn{85} and short drawdowns,
+\[
+ G\le s_n+\delta_n L^2/T.
+\]
+Now \(X_n(G+\rho_n)\to b'\), so~\eqn{86} implies \(X_n(G)\to b'\). Consequently \(s_n\le t_n^*\le
+G\) for large \(n\), since no midpoint crossing occurred on \([p_0,p]\). All uses of~\eqn{86} are
+from the countable family, even though the chosen rational parameters may depend on the limit path.
+
+In the time variable \(v=(t-Tt_n^*)/\ell_I^2\), for every fixed \(v<0\) the amplitudes tend to
+\(a\), and for \(v>0\) they tend to \(b'\). Indeed compare by drawdowns with \(s_n\) before the
+rise and \(G\) after it, then let \(z_1\downarrow a\). This holds also for sequences
+\(v_n\to\pm\infty\) provided the absolute scaled times still approach \(t_0\). For any such times
+the comparison over a possibly longer vanishing interval uses vanishing drawdowns there. To see
+this directly from \(M_1\), match the two ordered points to ordered points of the limit graph. If
+their times coalesce, any limiting pair belongs in order to a single nondecreasing vertical
+segment, or to a continuity point. Thus a positive limiting drawdown is impossible.
+
+On every fixed \([-M,M]\) in the \(v\) variable the positive right input converges weakly to
+\((b'-a)\delta_0\). Indeed the \(A_D\) formula gives total mass \(b'-a+o(1)\), since \(\lambda_I
+\ell_I^2\to0\) and recent left input vanishes. The mass on \([-\epsilon,\epsilon]\) has the same
+limit for each \(0<\epsilon<M\) by the just-proved amplitude limits. Therefore at times with
+\(v_n\to v\in\mathbb R\),
+\begin{equation}\label{eq:94}
+ C_{\alpha_i}(Tt_n^*+\ell_I^2v_n)\longrightarrow
+             a+(b'-a)K_{\alpha_i}(\max(v,0)).
+\end{equation}
+For this deduction use input from \(-M\) on with the continuous kernel extended by zero at negative
+arguments. For earlier input use its damped budget at \(-M\) and the uniform convergence of
+\(K_{\alpha_i}\) to 1 for arguments at least \(M-|v|-1\), then send \(M\) to infinity. For
+\(v_n\to\pm\infty\) the answer is \(a\) or \(b'\) respectively. In fact over the last fixed \(M
+\ell_I^2\) the two amplitude endpoints then have the same limit and the recent input vanishes. Use
+the same old-input argument. At continuity points every converging sequence of scaled times gives
+the continuous value of \(X\) by this argument or the \(m\)-gap estimate of \sect{19}. Near
+absolute time zero use \subsect{18.2} if that gap crosses \(i_0\).
+
+Subtract the starting log amplitude and \(\beta s\) as in~\eqn{83}. Equations~\eqn{94} and the
+continuity-point limits give precisely~\eqn{93} for
+\(Y(s)=\log X(h_0+s)-\log X(h_0)-\beta s\), which has law \(\mathcal L_0\). In particular there is
+a common realization for all jumps and all the coordinates. Boundedness on this realization and
+convergence at Lebesgue-almost every time give the \(L^p\) assertion.
+
+\paragraph{Order along the limiting curve.} To verify \emph{ordered} convergence, subdivide the
+continuous limit curve into finitely many consecutive arcs of diameter less than \(\epsilon\). At a
+partition point off a jump take the corresponding ordinary prelimit time. For a point inside a
+jump, including its ends, take \(t_n^*+v \ell_I^2/T-h/T\) for finite \(v\) and
+\(t_n^*+\rho_n/2-h/T\) for \(v=\infty\). These times are eventually strictly ordered. Every cluster
+point of a prelimit arc between successive times lies on the corresponding closed limit arc. Indeed
+pass to a limiting time, and at a jump extract a limiting \(v\in[-\infty,\infty]\).
+Formula~\eqn{94} with its endpoint conventions gives the assertion, since time order bounds the
+allowed \(v\) at either partition endpoint. The prelimit curves are uniformly bounded. Thus
+matching the partition points by piecewise linear increasing homeomorphisms gives uniform distance
+at most \(2\epsilon\) eventually. This proves the curve convergence. The limit law is independent
+of the extracted subsequence. The scalar case uses the centered transfer in \subsect{24.4}, the
+drawdown bound~\eqn{32} and the initial estimate~\eqn{17}.
+
+\paragraph{Completed graphs and extrema.} For the topology conclusions, taking the image of the
+oriented curve is continuous into compact sets with Hausdorff distance. At an outer depth,~\eqn{84}
+implies the image at each jump extends above both endpoints. For two distinct depths~\eqn{84}
+implies the image at a jump leaves the diagonal. With probability one there is a jump. Such a
+compact set cannot be the straight-segment completed graph of \emph{any} càdlàg path. Its singleton
+sections at the dense continuity times of \(Y\) force that path to be \(Y\mathbf{1}\) by right
+continuity, and the final section is a singleton. Compact subsets in strong \(M_2\) have closed
+compact images in the Hausdorff space. Tightness would therefore contradict this limit by the
+closed-set bound. The positive direction follows from \(M_1\) convergence. Maxima and minima are
+continuous functionals of these compact sets, and \(K_\alpha\) is nonnegative, giving the displayed
+formula.
+\end{proof}
+
+\begin{corollary}[Arbitrary vanishing thresholds]\label{cor:depth}
+For either inverse in either model let \(q_n>0\) tend to zero and put
+\[
+ a=\limsup_{n\to\infty}\frac{-\log q_n}{\log n}.
+\]
+The centered interpolants are tight in scalar \(M_1\) if and only if \(a\le1/2\), and the same
+holds for scalar \(M_2\). In the tight range they converge to \(\mathcal L_0\) in both topologies.
+Their supremum norms are tight if and only if \(a<1\), as are their oscillations.
+For a fixed finite list with a common anchor and all upper limiting depths
+strictly below one, the joint \(L^p\) conclusion of \thm{8} holds for each
+\(1\le p<\infty\), even when the depths do not converge.
+\end{corollary}
+\begin{proof}
+From any subsequence extract a further one with depth converging in \([0,\infty]\). At a limit
+below one use \thm{8}, including its joint extrema assertion. For a finite
+list with all upper limits below one, extract simultaneously in all coordinates.
+The \(L^p\) limit law is independent of the extracted depths, which gives
+convergence along the full sequence. The positive \(M_1\) conclusion gives
+subsequential convergence to the same law in the Polish scalar \(M_1\) space. Thus the full
+sequence converges there when \(a\le1/2\), with tightness and convergence also in \(M_2\) by
+continuity. At a limit at least one we have \(\log^+(nq_n)=o(L)\), so \thm{7} applies. Compact sets
+of completed graphs have uniformly bounded spatial range. Choosing a subsequence attaining the
+limsup gives each necessary condition.
+\end{proof}
+
+For each limiting depth below one, the time spent a fixed distance from the limiting path
+vanishes under the coupling. At depth one the argument controls the size of excursions
+without controlling their duration. The
+supremum and oscillation bounds alone therefore decide neither finite-\(p\) convergence nor
+the law at a single microscopic observation time. To see the distinction
+between the norms, a triangular pulse of height \(k\) and base \(e^{-k}\)
+has \(p\)-th power integral \(k^pe^{-k}/(p+1)\), which tends to zero for
+each fixed finite \(p\).
+
+\clearpage
 \appendix
 \section{Why the state space and the mass convention matter}\label{sec:scope}
 \subsection{Compact data and a partially filled half-line}
@@ -2719,15 +4830,19 @@ equation.
 \section*{Scope of the calculations}
 \pdfbookmark[1]{Scope of the calculations}{calculations}
 
-The proofs above are analytic. The accompanying program checks
-the algebra of \eqn{2} and \eqn{4} with the boundary atom and
-quadratic variation supplied, selected rational exponent inequalities,
-finite partial fractions for \eqn{34}, examples of the mixture
-factors in \eqn{54}, and finite examples of the two-copy oscillation
-inequality in \thm{5}. It also compares numerical heat kernels, wave
-slopes, pulse responses and Fourier integrals. These finite tests
-supply neither error bounds for the numerical approximations nor a
-verification of the stochastic estimates or path limits.
+The proofs are analytic. The accompanying program checks the algebra of
+\eqn{2} and \eqn{4} given the boundary atom and quadratic variation,
+finite partial fractions for \eqn{34}, mixture factors in \eqn{54},
+and examples of the two-copy inequality in \thm{5}. For systems it
+tests the feedback and Perron normalization on rational examples,
+a discrete adjoint identity with two boundary terms, linear variance
+cancellation, selected power inequalities and the arithmetic of the
+heat bounds in \subsect{24.2}. It takes the heat and Green kernel
+estimates as inputs. Rational bounds for the exponentials and a tail
+estimate enclose the four values of \(K_\alpha\) in
+Table~\ref{tab:response}. The wave integrations, root solves and
+Fourier quadratures are numerical diagnostics. The computations do
+not establish the stochastic estimates or the convergence theorems.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -2782,6 +4897,17 @@ A.~Etheridge, R.~Forien, T.~Hughes and S.~Penington.
 \arx{2604.00128}{Fluctuations for fully pushed stochastic fronts}.
 arXiv:2604.00128, 2026.
 
+\bibitem{FFMT}
+A.~C.~M.~Freitas, J.~M.~Freitas, I.~Melbourne and M.~Todd.
+\arx{2310.00978}{Convergence to decorated Lévy processes in non-Skorohod
+topologies for dynamical systems}.
+arXiv:2310.00978.
+
+\bibitem{HRS}
+H.~Hou, Y.-X.~Ren and R.~Song.
+\arx{2303.12256}{Extremal process for irreducible multitype branching Brownian motion}.
+arXiv:2303.12256.
+
 \bibitem{Maillard}
 P.~Maillard.
 \doi{10.1007/s00440-016-0701-9}{Speed and fluctuations of \(N\)-particle
@@ -2820,6 +4946,12 @@ J.~B.~Walsh.
 differential equations}. In \emph{École d'été de probabilités de
 Saint-Flour XIV---1984}, Lecture Notes in Mathematics, vol.~1180,
 Springer, Berlin, 1986, 265--439.
+
+\bibitem{WLL}
+H.~F.~Weinberger, M.~A.~Lewis and B.~Li.
+\href{https://www.math.ualberta.ca/~mlewis/publications/37Weinberger2002JMB.pdf}{Analysis
+of linear determinacy for spread in cooperative models}.
+\emph{J. Math. Biol.} \textbf{45} (2002), 183--218.
 
 \bibitem{Whitt}
 W.~Whitt.

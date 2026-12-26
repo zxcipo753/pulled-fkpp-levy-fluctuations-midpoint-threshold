@@ -1,9 +1,9 @@
 {
-  "title": "Lévy fluctuations of weakly noisy pulled fronts and the midpoint threshold for tightness",
+  "title": "Lévy fluctuations and depth thresholds for pulled Fisher–KPP fronts with nonlocal feedback",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-26",
-  "version": "v1.0.0",
+  "version": "v2.0.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,20 +14,20 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>For one-dimensional stochastic Fisher–KPP fronts with space-time white noise and variance asymptotic to u/n at low density, we prove a functional limit on the (log n)³ time scale. The centered right-front mass converges in the Skorokhod M₁ topology to a spectrally positive Lévy process with Lévy density 2π²eˣ/(eˣ − 1)² on the positive half-line and no Gaussian component. For step data the centered mass can be observed from time zero.</p><p>For density levels and inverse tail masses we start at least a fixed positive multiple of (log n + 3 log log n)² after initialization and interpolate on a deterministic mesh with laboratory spacing at most one. At thresholds n<sup>−α+o(1)</sup> with 0 &lt; α &lt; 1, all these markers have the same finite-dimensional limit. Scalar M₁ tightness holds exactly for α ≤ 1/2. The response to an influx at the tip is monotone up to the midpoint and overshoots beyond it. A stopping-time estimate shows that an influx of order one can occur in a time short enough to produce this overshoot.</p><p>For a fixed q &gt; 0, both markers at threshold q/n and the support endpoint have non-tight supremum norms max |Z<sub>N</sub>| and oscillations max Z<sub>N</sub> − min Z<sub>N</sub> on the observation mesh, where Z<sub>N</sub> is the displacement centered by its expectation.</p>",
+  "description": "<p>We study fluctuations of one-dimensional pulled Fisher–KPP fronts driven by weak space-time white noise. We treat both scalar reactions, including a degenerate saturated equilibrium, and irreducible cooperative systems with common diffusivity. A nonlinear loss bound permits nonlocal feedback through arbitrary fixed probability kernels. A vector exponential test cancels the leading sampling variance for every local type mixture.</p><p>On the (log n)³ time scale the centered mass displacement converges in the Skorokhod M₁ topology to a spectrally positive Lévy process with Lévy density 2π²eˣ/(eˣ − 1)² for x &gt; 0 and no Gaussian component. Mass can be observed from time zero. For density levels and inverse tail masses we use delayed deterministic anchors and interpolation on a mesh of laboratory spacing at most one.</p><p>For positive thresholds qₙ tending to zero, let a be the upper limit of −log(qₙ)/log n. Scalar M₁ and M₂ tightness hold exactly when a ≤ 1/2. Supremum norms and oscillations are tight exactly when a &lt; 1. In the microscopic regime log⁺(nqₙ) = o(log n), and at the support endpoint, both fail to be tight under any deterministic centering.</p><p>When all limiting depths are below one, we identify the ordered curve traced at each jump. Strong vector M₁ and M₂ tightness holds exactly when all depths coincide and are at most 1/2. For upper limiting depths strictly below one, we prove joint convergence in law in Lᵖ for every finite p ≥ 1. The microscopic one-time law and endpoint Lᵖ behavior remain open.</p>",
   "language": "eng",
   "license": "MIT",
   "access_right": "open",
   "keywords": [
     "stochastic Fisher–KPP equation",
     "pulled fronts",
-    "space-time white noise",
+    "cooperative systems",
+    "nonlocal feedback",
     "weak noise",
     "Lévy processes",
     "Skorokhod M1 topology",
-    "front fluctuations",
-    "Brunet–Derrida correction",
-    "tightness",
-    "leading edge"
+    "Skorokhod M2 topology",
+    "leading edge",
+    "front fluctuations"
   ]
 }
